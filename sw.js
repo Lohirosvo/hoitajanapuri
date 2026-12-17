@@ -3,7 +3,7 @@
    ilman verkkoa. Ei käsittele eikä tallenna käyttäjän tietoja. Muiden sivustojen
    (esim. OpenStreetMap) pyyntöihin ei kosketa.
    Kun päivität index.html:n, nosta VERSIO-numeroa yhdellä. */
-const VERSIO = 'hoitajanapuri-v1';
+const VERSIO = 'hoitajanapuri-v2';
 const TIEDOSTOT = [
   './',
   'index.html',
@@ -21,7 +21,9 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((avaimet) => Promise.all(avaimet.filter((k) => k !== VERSIO).map((k) => caches.delete(k))))
+      // Poistetaan vain Hoitajanapurin omat vanhat versiot. Kaikki lohirosvo.github.io-sovellukset
+      // (esim. Perheenapuri) jakavat saman välimuistin, joten muiden välimuisteihin ei kosketa.
+      .then((avaimet) => Promise.all(avaimet.filter((k) => k.startsWith('hoitajanapuri-') && k !== VERSIO).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

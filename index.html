@@ -123,6 +123,22 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .act p{font-size:.95rem}
 .count{font-size:.9rem;color:var(--muted);margin:6px 0 10px}
 
+/* Haku */
+.haku{margin:6px 0 16px}
+.haku input[type=search]{width:100%;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:48px;font-size:1.05rem;-webkit-appearance:none;appearance:none}
+.haku input[type=search]:focus-visible{outline:3px solid #7FB08E;outline-offset:2px}
+.hres{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer}
+.hit b{display:block;font-family:var(--round);font-size:1rem;margin:4px 0 2px}
+.hit .snip{display:block;font-size:.88rem;color:var(--muted)}
+.hit mark{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 1px}
+.hit:focus-visible{outline:3px solid #7FB08E;outline-offset:2px}
+.hcount{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.chip.gen{background:#EEE9E0;color:#5F584F}
+.card,details.sit,.srclist li,#trSetup{scroll-margin-top:70px}
+.flash{animation:flash 2s ease-out}
+@keyframes flash{0%,45%{box-shadow:0 0 0 4px #F2B84B}100%{box-shadow:0 0 0 0 rgba(242,184,75,0)}}
+
 /* Cards (situations) */
 details.sit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 details.sit+details.sit{margin-top:10px}
@@ -279,6 +295,13 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
     <div class="hero">
       <h2 id="h-tanaan">Hyvää päivää – mitä tänään tarvitset?</h2>
       <p class="lead">Hoitajanapuri auttaa suunnittelemaan monipuolisen päivän, ratkomaan arjen tilanteita lapsen näkökulmasta ja arvioimaan omaa toimintaa. Kaikki toimii tällä laitteella: mitään ei tallenneta eikä lähetetä, eikä sovellukseen kirjoiteta lasten tietoja.</p>
+      <div class="haku" role="search">
+        <label class="f" for="hakuIn">Hae sovelluksesta</label>
+        <input type="search" id="hakuIn" placeholder="esim. lumi, siirtymä, kiukku, kehote" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="80">
+        <div id="hakuWarn" class="src" style="color:var(--red);font-weight:600"></div>
+        <div id="hakuOut" aria-live="polite"></div>
+        <p class="src" style="margin-top:6px">Haku toimii vain tällä laitteella. Hakusanoja ei tallenneta eikä lähetetä. Hakuun ei tarvita lasten nimiä.</p>
+      </div>
       <div class="quick">
         <button data-go="suunnitelma"><b>Suunnittele päivä</b><span>Ryhmän mukaan, Vasun viisi aluetta</span></button>
         <button data-go="kartta"><b>Retki lähelle</b><span>Aluekartta ja Tanelinlampi</span></button>
@@ -544,7 +567,7 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
 </main>
 
 <footer class="foot">
-  <div class="wrap">Hoitajanapuri · Tanelinranta-versio 1.2 · joulukuu 2026 · Ei tallenna eikä lähetä tietoja · Lähteet tarkistettu 16.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin virallinen sovellus</div>
+  <div class="wrap">Hoitajanapuri · Tanelinranta-versio 1.3 · joulukuu 2026 · Ei tallenna eikä lähetä tietoja · Lähteet tarkistettu 16.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin virallinen sovellus</div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastClose" aria-label="Sulje ilmoitus">Sulje</button></div>
@@ -1299,6 +1322,152 @@ $('#kCopy').addEventListener('click', () => { if(promptLevel !== 'red') copyText
 
 /* ---------- Lähteet ---------- */
 $('#srcList').innerHTML = SOURCES.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span class="what">${esc(s.w)}</span></li>`).join('');
+
+/* ---------- Haun sisältö (Hoitajanapuri) ---------- */
+function hakuAct(n){ $('#bIka').value = ''; $('#bPaikka').value = ''; $('#bAlue').value = ''; $('#bLiike').value = ''; $('#bHaku').value = n; renderBank(); show('leikit'); }
+function hakuBuild(){
+  const L = [];
+  A.forEach(x => L.push(hakuEntry('Leikki', 'a-tty', x.n, [x.k, x.o, x.t].join(' '), () => hakuAct(x.n))));
+  SITS.forEach((x, i) => L.push(hakuEntry('Tilannekortti', 'a-mmy', x.t, [x.s, x.need, x.try.join(' '), x.avoid.join(' '), x.why].join(' '), () => { show('tilanteet'); const d = $$('#sitList details')[i]; if(d){ d.open = true; hakuFlash(d); } })));
+  TRANS.forEach((x, i) => L.push(hakuEntry('Siirtymä', 'a-imm', x.l, x.r, () => { show('siirtyma'); const b = $(`.pick[data-i="${i}"]`); if(b) b.click(); hakuFlash($('#trSetup')); })));
+  MIRROR.forEach((x, i) => L.push(hakuEntry('Laatupeili', 'a-krm', x.a, [x.ref, x.items.join(' '), x.tip].join(' '), () => { show('laatupeili'); hakuFlash($$('#mirror .area')[i]); })));
+  Object.entries(TASKS).forEach(([k, v]) => L.push(hakuEntry('Kehote', 'a-imm', v.l, v.m + ' ' + v.t({teema: '', kesto: '', kestoP: ''}), () => { show('kehote'); $('#kTask').value = k; $('#kTask').dispatchEvent(new Event('change')); hakuFlash($('#kTask').closest('.card')); })));
+  GROUPS.forEach(g => L.push(hakuEntry('Ryhmä', 'a-tty', g.n, g.ika + ' – päiväsuunnitelma ryhmälle', () => { show('suunnitelma'); $('#pRyhma').value = g.n; $('#pRyhma').dispatchEvent(new Event('change')); hakuFlash($('#planHead')); })));
+  TIPS.forEach((x, i) => L.push(hakuEntry('Muistutus', 'gen', x.q.split(' ').slice(0, 7).join(' ') + '…', x.q + ' ' + x.s, () => { tipIdx = i; renderTip(); show('tanaan'); hakuFlash($('.daytip')); }, .8)));
+  POIS.forEach((p, i) => L.push(hakuEntry('Retkikohde', 'a-tty', p.n, p.ad + ' ' + p.d + ' ' + p.acts.join(' '), () => { show('kartta'); hakuFlash($$('#poiList .poi')[i]); })));
+  PARKS.forEach(g => g.items.forEach(it => L.push(hakuEntry('Leikkipuisto', 'a-tty', it, g.h, () => { show('kartta'); hakuFlash($('#parkList').closest('.card')); }))));
+  SOURCES.forEach((s, i) => L.push(hakuEntry('Lähde', 'gen', s.t, s.w, () => { show('lahteet'); hakuFlash($$('#srcList li')[i]); }, .6)));
+  const seen = new Set(L.map(e => e.title.toLowerCase()));
+  return L.concat(hakuCards(['#planHead','#planList','#bankList','#sitList','#mirror','.res','#poiList','#stage','.hero'], seen), hakuSections());
+}
+function hakuWarn(q){
+  const w = $('#hakuWarn'); if(!w) return;
+  w.textContent = q.trim() && analyze(q).level === 'red' ? 'Hakusanassa voi olla nimi tai lapsen tieto. Hakuun niitä ei tarvita – hakusanaa ei tallenneta.' : '';
+}
+/* ---------- Haku: sovelluksen oma hakukone (sama koodi Hoitajanapurissa ja Perheenapurissa) ----------
+   Hakee vain sovelluksen omasta sisällöstä tällä laitteella. Hakusanoja ei tallenneta eikä lähetetä.
+   Tunnistaa sanan alun ja yleisimmät taivutuspäätteet (lumessa → lumi) sekä muutamat arkisanat (raivari → kiukku). */
+const HAKU_STOP = new Set('ja tai on ei kun jos se ne että mitä miten mikä mitkä kuka voi olla kanssa myös vain sekä niin kuin tämä tuo minä sinä me te he'.split(' '));
+const HAKU_END = ['ineen','us','ys','ssa','ssä','sta','stä','lla','llä','lta','ltä','lle','ksi','iin','ien','jen','ita','itä','ja','jä','na','nä','ta','tä','an','än','en','in','on','un','yn','n','t','a','ä','e','i','o','u','y','ö'];
+const HAKU_SYN = {
+ kiukku:['kiukku','kiukk','raivo','uhma','tunte','vahva'], raivari:['kiukk','raivo','tunte'], uhma:['kiukk','uhma','tunte'], suuttu:['suuttu','kiukk','tunte'],
+ uni:['uni','unta','nukku','nukahta','lepo','ilta'], nukku:['uni','nukku','nukahta','lepo'], päiväun:['päiväun','lepo','uni'],
+ ruutu:['ruutu','digi'], puhelin:['puhelin','ruutu','digi'], tabletti:['ruutu','digi'], kännyk:['ruutu','digi'], tv:['ruutu','ohjelma'], telkka:['ruutu','ohjelma'], peli:['peli','ruutu','digi'],
+ ruoka:['ruoka','ruoa','ruoki','syö','ateria','maist'], syö:['syö','ruoka','ateria'], nirso:['ruoka','maist','syö'],
+ itku:['itku','itke','rauhoit'], itke:['itku','itke','rauhoit'],
+ hätä:['hätä','112','päivyst'], ambulanssi:['112','hätä'], myrky:['myrkyty'], myrkky:['myrkyty'],
+ riita:['riita','riido','kiista','sisarus'], kiusa:['kiusa','syrji','ulkopuol'],
+ liikunta:['liikku','liikunt','reipas','jumppa'], jumppa:['jumppa','liikunt','liikku'],
+ ulkoilu:['ulkoil','ulko','piha','retki'], retki:['retki','retke','metsä'],
+ eskari:['eskari','esiopetu'], esikoulu:['eskari','esiopetu'], vasu:['vasu','varhaiskasvatussuunnitel'],
+ puke:['puke','vaatte'], vaatte:['vaatte','puke'], heippa:['heippa','ero'],
+ avanto:['avanto','jäälle'], lampi:['lampi','lamme','tanelinlamp','tanelinlamm'],
+ apu:['apu','avu','auttav','tuki','tuke'], tuki:['tuki','tuke','auttav'], jaksa:['jaksa','uupu','väsy'], väsy:['väsy','jaksa','uupu'],
+ vauva:['vauva','imety','masu'], imety:['imety','vauva']
+};
+const hakuNorm = s => String(s).toLowerCase().replace(/[^0-9a-zåäöéü]+/g, ' ').trim();
+const hakuTokens = s => hakuNorm(s).split(' ').filter(Boolean);
+function hakuVariants(q){
+  const v = new Map();
+  const add = (s, w) => { if(s.length >= 2 && (!v.has(s) || v.get(s) < w)) v.set(s, w); };
+  add(q, 1);
+  let st = q;
+  for(const e of HAKU_END){ if(q.length - e.length >= 3 && q.endsWith(e)){ st = q.slice(0, -e.length); break; } }
+  if(st !== q) add(st, .8);
+  if(st.length >= 4) add(st.slice(0, -1), .6);
+  for(const k in HAKU_SYN){ if(q.startsWith(k) || (q.length >= 4 && k.startsWith(q))) HAKU_SYN[k].forEach(s => add(s, q.startsWith(s) ? .85 : .7)); }
+  return v;
+}
+let HAKU_INDEX = null, hakuLast = [], hakuShowAll = false;
+function hakuEntry(ty, cls, title, body, go, wt){
+  const b = String(body || '').replace(/\s+/g, ' ').trim();
+  return {ty, cls, title: String(title), body: b, go, wt: wt || 1, tt: hakuTokens(title), bt: hakuTokens(b), lt: hakuNorm(title)};
+}
+function hakuRun(q){
+  if(!HAKU_INDEX) HAKU_INDEX = hakuBuild();
+  const words = hakuNorm(q).split(' ').filter(w => w.length >= 2 && !HAKU_STOP.has(w)).slice(0, 6);
+  if(!words.length) return {groups: [], res: [], partial: false};
+  const groups = words.map(hakuVariants);
+  const phrase = words.join(' ');
+  const scored = [];
+  HAKU_INDEX.forEach(e => {
+    let hits = 0, total = 0;
+    groups.forEach(g => {
+      let best = 0;
+      g.forEach((w, s) => {
+        if(best >= 3 * w) return;
+        if(e.tt.some(t => t.startsWith(s))) best = Math.max(best, 3 * w);
+        else if(e.bt.some(t => t.startsWith(s))) best = Math.max(best, w);
+      });
+      if(best > 0){ hits++; total += best; }
+    });
+    if(hits){ if(e.lt.includes(phrase)) total += 5; scored.push({e, hits, total: total * e.wt}); }
+  });
+  const all = scored.filter(x => x.hits === groups.length);
+  const res = (all.length ? all : scored).sort((a, b) => b.hits - a.hits || b.total - a.total || a.e.title.localeCompare(b.e.title, 'fi'));
+  return {groups, res, partial: !all.length};
+}
+function hakuMark(text, groups, len){
+  const lower = text.toLowerCase(); let rng = [];
+  groups.forEach(g => g.forEach((w, s) => {
+    let i = lower.indexOf(s);
+    while(i !== -1){ if(i === 0 || !/[0-9a-zåäöéü]/.test(lower[i - 1])) rng.push([i, i + s.length]); i = lower.indexOf(s, i + 1); }
+  }));
+  rng.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const m = []; rng.forEach(r => { const l = m[m.length - 1]; if(l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else m.push(r.slice()); });
+  let start = 0, end = text.length;
+  if(len && text.length > len){ const c = m.length ? m[0][0] : 0; start = Math.max(0, c - Math.floor(len / 3)); end = Math.min(text.length, start + len); }
+  let out = start > 0 ? '…' : '', pos = start;
+  m.forEach(([a, b]) => { if(b <= start || a >= end) return; a = Math.max(a, start); b = Math.min(b, end); out += esc(text.slice(pos, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; pos = b; });
+  return out + esc(text.slice(pos, end)) + (end < text.length ? '…' : '');
+}
+function hakuRender(){
+  const q = $('#hakuIn').value;
+  const out = $('#hakuOut');
+  if(typeof hakuWarn === 'function') hakuWarn(q);
+  if(!q.trim()){ out.innerHTML = ''; hakuLast = []; return; }
+  const r = hakuRun(q);
+  hakuLast = r.res;
+  if(!r.res.length){ out.innerHTML = '<p class="hcount">Ei osumia. Kokeile toista sanaa tai pelkkää sanan alkua.</p>'; return; }
+  const max = hakuShowAll ? 40 : 8;
+  const shown = r.res.slice(0, max);
+  out.innerHTML = `<p class="hcount">${r.res.length} osuma${r.res.length === 1 ? '' : 'a'}${r.partial ? ' – kaikkia hakusanoja ei löytynyt samasta kohdasta' : ''}</p><ul class="hres">${shown.map((x, i) => `<li><button class="hit" data-hi="${i}"><span class="chip ${x.e.cls}">${esc(x.e.ty)}</span><b>${hakuMark(x.e.title, r.groups)}</b>${x.e.body ? `<span class="snip">${hakuMark(x.e.body, r.groups, 140)}</span>` : ''}</button></li>`).join('')}</ul>${r.res.length > max ? `<button class="btn small" id="hakuMore">Näytä kaikki ${Math.min(r.res.length, 40)}</button>` : ''}`;
+  $$('#hakuOut [data-hi]').forEach(b => b.addEventListener('click', () => { const x = hakuLast[Number(b.dataset.hi)]; if(x) x.e.go(); }));
+  const more = $('#hakuMore'); if(more) more.addEventListener('click', () => { hakuShowAll = true; hakuRender(); });
+}
+function hakuFlash(el){
+  if(!el) return;
+  setTimeout(() => {
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }, 60);
+}
+/* Staattiset kortit (otsikko h3) haetaan suoraan sivulta, jotta uudetkin tekstit löytyvät ilman erillistä listaa. */
+function hakuCards(exclude, seen){
+  const list = [];
+  $$('section.view').forEach(sec => {
+    const id = sec.id.replace(/^v-/, '');
+    $$('.card', sec).forEach(card => {
+      const h = card.querySelector(':scope > h3, :scope > .row > h3');
+      if(!h || exclude.some(sel => card.closest(sel))) return;
+      const title = h.textContent.trim();
+      if(!title || seen.has(title.toLowerCase())) return;
+      seen.add(title.toLowerCase());
+      const body = card.textContent.replace(title, ' ').slice(0, 700);
+      list.push(hakuEntry('Ohje', 'gen', title, body, () => { show(id); hakuFlash(card); }, .9));
+    });
+  });
+  return list;
+}
+function hakuSections(){
+  return $$('.tab').map(t => {
+    const id = t.dataset.tab, sec = $('#v-' + id), lead = sec ? sec.querySelector('.lead') : null;
+    return hakuEntry('Osio', 'gen', t.textContent.trim(), lead ? lead.textContent : '', () => show(id), .9);
+  });
+}
+$('#hakuIn').addEventListener('input', () => { hakuShowAll = false; clearTimeout(hakuRender.t); hakuRender.t = setTimeout(hakuRender, 120); });
+$('#hakuIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(hakuRender.t); hakuRender(); e.target.blur(); } if(e.key === 'Escape'){ e.target.value = ''; hakuRender(); } });
+$('#hakuIn').addEventListener('search', () => { if(!$('#hakuIn').value) hakuRender(); });
 
 /* ---------- Käynnistys ---------- */
 newPlan();

@@ -1,0 +1,36 @@
+HOITAJANAPURI – VERKKOVERSIO PUHELIMEN KOTIVALIKKOON
+=====================================================
+
+Kansion tiedostot:
+  index.html              Hoitajanapuri, Tanelinrannan versio 1.2
+  apple-touch-icon.png    iPhonen kotivalikon kuvake (180 x 180)
+  icon-192.png            Androidin kuvake
+  icon-512.png            Androidin kuvake, iso
+  icon-maskable-512.png   Androidin pyöreä kuvake
+  manifest.webmanifest    sovelluksen nimi, värit ja kuvakkeet
+  sw.js                   tallentaa vain sovelluksen omat tiedostot, jotta
+                          sovellus aukeaa ilman verkkoa
+
+1. GITHUB PAGES
+   - Tee GitHubiin uusi julkinen varasto, esim. nimeltä "hoitajanapuri".
+   - Add file > Upload files: lataa kaikki yllä luetellut tiedostot
+     varaston juureen (ei alikansioon). Tätä ohjetta ei tarvitse ladata.
+   - Settings > Pages > Branch: main, kansio / (root) > Save.
+   - Osoite on muotoa https://KÄYTTÄJÄTUNNUS.github.io/hoitajanapuri/
+     Julkaisu voi kestää muutaman minuutin.
+   - Varasto on julkinen: kuka tahansa osoitteen tietävä näkee sovelluksen.
+     Siinä ei ole henkilötietoja.
+
+2. IPHONE
+   - Avaa osoite Safarissa.
+   - Jaa-painike > Lisää Koti-valikkoon > Lisää.
+
+3. ANDROID
+   - Avaa osoite Chromessa.
+   - Kolmen pisteen valikko > Lisää aloitusnäytölle tai Asenna sovellus.
+
+4. KUN PÄIVITÄT SOVELLUSTA
+   - Korvaa index.html uudella versiolla.
+   - Nosta sw.js-tiedoston rivillä VERSIO numeroa yhdellä
+     (hoitajanapuri-v1 -> hoitajanapuri-v2).
+   - Puhelin hakee uuden version, kun sovellus avataan verkon ollessa päällä.

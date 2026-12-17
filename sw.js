@@ -3,7 +3,7 @@
    ilman verkkoa. Ei käsittele eikä tallenna käyttäjän tietoja. Muiden sivustojen
    (esim. OpenStreetMap) pyyntöihin ei kosketa.
    Kun päivität index.html:n, nosta VERSIO-numeroa yhdellä. */
-const VERSIO = 'hoitajanapuri-v2';
+const VERSIO = 'hoitajanapuri-v3';
 const TIEDOSTOT = [
   './',
   'index.html',

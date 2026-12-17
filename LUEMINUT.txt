@@ -2,7 +2,7 @@ HOITAJANAPURI – VERKKOVERSIO PUHELIMEN KOTIVALIKKOON
 =====================================================
 
 Kansion tiedostot:
-  index.html              Hoitajanapuri, Tanelinrannan versio 1.2
+  index.html              Hoitajanapuri, Tanelinrannan versio 1.3
   apple-touch-icon.png    iPhonen kotivalikon kuvake (180 x 180)
   icon-192.png            Androidin kuvake
   icon-512.png            Androidin kuvake, iso

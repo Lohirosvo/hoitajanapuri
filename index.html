@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hoitajanapuri">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Hoitajanapuri – lastenhoitajan arjen apuri. Toimii ilman verkkoa, ei tallenna tietojasi eikä lähetä mitään.">
+<meta name="description" content="Hoitajanapuri – lastenhoitajan arjen apuri. Toimii myös ilman verkkoa, ei tallenna tietojasi eikä lähetä lasten tietoja.">
 <title>Hoitajanapuri – Tanelinrannan päiväkoti</title>
 <style>
 :root{
@@ -241,6 +241,50 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
   section.view.active{display:block!important}
   details.sit{break-inside:avoid}
 }
+/* Päivän ehdotus */
+input[type=time]{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:44px;font:inherit}
+.wx h4{margin:16px 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wxstatus{display:flex;align-items:end}
+.wxstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;margin-top:6px;-webkit-overflow-scrolling:touch}
+.wxh{flex:0 0 auto;min-width:54px;border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;font-size:.78rem;background:var(--card);color:var(--muted)}
+.wxh .tm{font-weight:700;color:var(--ink)}
+.wxh .ic{font-size:1.1rem;line-height:1.4}
+.wxh b{display:block;font-size:1rem;color:var(--ink)}
+.wxh.best{background:var(--green-soft);border-color:var(--green)}
+.wxh.dark{background:#ECEEF2}
+.wxh.best.dark{background:linear-gradient(#ECEEF2,var(--green-soft))}
+.wxgrid{display:grid;gap:10px;margin-top:10px}
+@media(min-width:700px){.wxgrid{grid-template-columns:1fr 1fr}}
+.wxbox{background:var(--bg);border-radius:12px;padding:10px 12px}
+.wxbox h4{margin:0 0 6px}
+.wxbig{font-family:var(--round);font-size:1.12rem;font-weight:700;color:var(--ink)}
+.wxsmall{font-size:.88rem;color:var(--muted)}
+.alert{border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
+.alert .ai{font-size:1.1rem;line-height:1.3}
+.alert.y{background:var(--yellow-bg)}
+.alert.r{background:var(--red-bg)}
+.alert.b{background:var(--krm-bg)}
+.alert.g{background:var(--green-soft)}
+.wxlist{margin:0;padding-left:20px}
+.wxlist li{margin:2px 0}
+.tl{list-style:none;padding:0;margin:6px 0 0}
+.tl li{display:flex;gap:10px;align-items:baseline;padding:5px 6px;border-bottom:1px dashed var(--line);font-size:.93rem}
+.tl li time{font-variant-numeric:tabular-nums;font-weight:700;min-width:46px}
+.tl li.past{color:var(--muted)}
+.tl li.past time{text-decoration:line-through}
+.tl li.next{background:var(--yellow-bg);border-radius:8px;border-bottom-color:transparent}
+.tl li.dress time::after{content:" 🧥"}
+.wxnext{margin-top:8px;font-weight:700}
+.wxnext .btn{margin-left:6px}
+.wxman{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:10px}
+@media(min-width:700px){.wxman{grid-template-columns:repeat(4,1fr)}}
+.wxman[hidden]{display:none}
+.wxbtns{grid-column:1/-1;flex-wrap:nowrap}
+@media(min-width:760px){.wxbtns{grid-column:auto;align-self:end}}
+details.wxd summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:32px}
+.wxtips{margin:8px 0 0;padding-left:20px}
+.wxtips li{margin:4px 0}
+.wxdress{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -267,7 +311,7 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
     <div class="promise" aria-label="Sovelluksen lupaukset">
       <span>● Vihreä: ei lasten tietoja</span>
       <span>Ei tallenna tietojasi</span>
-      <span>Toimii ilman verkkoa</span>
+      <span>Toimii myös ilman verkkoa</span>
       <span>Vasu 2022 -pohjainen</span>
     </div>
   </div>
@@ -294,7 +338,7 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
   <div class="stack">
     <div class="hero">
       <h2 id="h-tanaan">Hyvää päivää – mitä tänään tarvitset?</h2>
-      <p class="lead">Hoitajanapuri auttaa suunnittelemaan monipuolisen päivän, ratkomaan arjen tilanteita lapsen näkökulmasta ja arvioimaan omaa toimintaa. Kaikki toimii tällä laitteella: mitään ei tallenneta eikä lähetetä, eikä sovellukseen kirjoiteta lasten tietoja.</p>
+      <p class="lead">Hoitajanapuri auttaa suunnittelemaan monipuolisen päivän, ratkomaan arjen tilanteita lapsen näkökulmasta ja arvioimaan omaa toimintaa. Mitään ei tallenneta, eikä sovellukseen kirjoiteta lasten tietoja. Verkosta haetaan vain päiväkodin sääennuste.</p>
       <div class="haku" role="search">
         <label class="f" for="hakuIn">Hae sovelluksesta</label>
         <input type="search" id="hakuIn" placeholder="esim. lumi, siirtymä, kiukku, kehote" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="80">
@@ -310,6 +354,58 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
         <button data-go="laatupeili"><b>Päivän peili</b><span>Kahden minuutin itsearviointi</span></button>
         <button data-go="kehote"><b>Vihreä kehote</b><span>Tekoälylle ilman lasten tietoja</span></button>
       </div>
+    </div>
+
+    <div class="card wx" id="wxCard">
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <h3 style="margin:0" id="wxTitle">Päivän ehdotus</h3>
+        <span class="meta" id="wxSeason"></span>
+      </div>
+      <div class="fields f3" style="margin-top:10px">
+        <div><label class="f" for="wxRyhma">Ryhmä</label><select id="wxRyhma"><option value="">Valitse ryhmä (oletus 3–5 v)</option></select></div>
+        <div class="wxstatus"><span class="meta" id="wxStatus">Haetaan säätä…</span></div>
+        <div class="row noprint wxbtns"><button class="btn small ghost" id="wxRefresh">Päivitä sää</button><button class="btn small ghost" id="wxManToggle">Sää käsin</button></div>
+      </div>
+      <div class="wxman" id="wxManual" hidden>
+        <div><label class="f" for="wxT">Lämpötila °C</label><input type="number" id="wxT" step="1" min="-40" max="35"></div>
+        <div><label class="f" for="wxSade">Sade</label><select id="wxSade"><option value="ei">Poutaa</option><option value="vesi">Vesisadetta</option><option value="ranta">Räntää tai märkää lunta</option><option value="lumi">Lunta</option></select></div>
+        <div><label class="f" for="wxTuuli">Tuuli</label><select id="wxTuuli"><option value="2">Heikko</option><option value="6">Kohtalainen</option><option value="10">Navakka</option><option value="15">Kova</option></select></div>
+        <div><label class="f" for="wxPilvi">Taivas</label><select id="wxPilvi"><option value="20">Selkeää</option><option value="60">Puolipilvistä</option><option value="95">Pilvistä</option></select></div>
+      </div>
+      <div class="wxstrip" id="wxStrip" aria-label="Tuntiennuste"></div>
+      <div class="wxgrid">
+        <div class="wxbox"><h4>Paras ulkoiluaika</h4><div id="wxBest"></div></div>
+        <div class="wxbox"><h4>Valo ja pimeä</h4><div id="wxLight"></div></div>
+      </div>
+      <div id="wxAlerts"></div>
+      <h4>Vaatetus</h4>
+      <div id="wxClothes"></div>
+      <h4>Pukeminen ja aikataulu</h4>
+      <div id="wxDress"></div>
+      <div id="wxNext" class="wxnext"></div>
+      <ol class="tl" id="wxTimeline"></ol>
+      <details class="wxd noprint">
+        <summary>Päivän rytmi – muokkaa kellonaikoja</summary>
+        <div class="wxman" style="margin-top:8px">
+          <div><label class="f" for="wxLounas">Lounas</label><input type="time" id="wxLounas" value="11:00"></div>
+          <div><label class="f" for="wxLepoA">Lepo alkaa</label><input type="time" id="wxLepoA" value="12:00"></div>
+          <div><label class="f" for="wxLepoL">Lepo päättyy</label><input type="time" id="wxLepoL" value="14:00"></div>
+          <div><label class="f" for="wxVali">Välipala</label><input type="time" id="wxVali" value="14:15"></div>
+        </div>
+        <p class="src">Muutokset koskevat vain tätä avauskertaa.</p>
+      </details>
+      <h4>Märät vaatteet</h4>
+      <div id="wxWet"></div>
+      <div class="row noprint" style="margin-top:14px">
+        <button class="btn primary" id="wxPlan">Ehdota päivän ohjelma</button>
+        <button class="btn" id="wxIndoor">Sisäliikuntaa</button>
+      </div>
+      <div id="wxIndoorList"></div>
+      <details class="wxd">
+        <summary>Sujuvuus ja aikataulussa pysyminen</summary>
+        <ul class="wxtips" id="wxTips"></ul>
+      </details>
+      <p class="src" id="wxSrc">Sää: Ilmatieteen laitos, avoin data (CC BY 4.0). Auringonnousu ja -lasku lasketaan laitteessa. Ulkoiluaika, vaatetus ja pukemisaika ovat kokemusperäisiä arvioita – ammattilaisen harkinta ja päiväkodin omat ohjeet ratkaisevat.</p>
     </div>
 
     <div class="card">
@@ -551,7 +647,7 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
       <ul class="principles">
         <li><b>Vihreä:</b> sovellukseen ei kirjoiteta lasten nimiä, kuvia eikä muita tietoja. Laatupeili ja mittari koskevat ryhmää ja omaa toimintaa.</li>
         <li><b>Ei tallennusta:</b> kaikki kirjoittamasi katoaa, kun suljet sivun. Sovellus ei käytä evästeitä eikä tallenna tietojasi. Jos sovellus on lisätty puhelimen kotivalikkoon verkko-osoitteesta, puhelin tallentaa vain sovelluksen omat tiedostot, jotta se aukeaa myös ilman verkkoa.</li>
-        <li><b>Ei verkkoa:</b> sovellus toimii yhtenä tiedostona ilman yhteyttä. Lähdelinkit ja Aluekartan verkkokartta avautuvat vain, jos itse napautat niitä.</li>
+        <li><b>Verkko vain säälle:</b> avattaessa haetaan Ilmatieteen laitoksen ennuste päiväkodin koordinaateille. Pyynnössä ei ole muuta tietoa; laitteen IP-osoite näkyy palvelimelle kuten minkä tahansa sivun avauksessa. Ilman verkkoa sää valitaan käsin. Lähdelinkit ja Aluekartan verkkokartta avautuvat vain, jos itse napautat niitä.</li>
         <li><b>Lapsen puolella:</b> lapsen etu, osallisuus, leikki ja lepo ovat lähtökohta (YK:n lapsen oikeuksien sopimus, Vasu 2022).</li>
         <li><b>Ihminen päättää:</b> ehdotukset ovat tukena. Ammattilaisen harkinta, tiimi ja päiväkodin omat ohjeet ratkaisevat.</li>
       </ul>
@@ -567,7 +663,7 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85re
 </main>
 
 <footer class="foot">
-  <div class="wrap">Hoitajanapuri · Tanelinranta-versio 1.3 · joulukuu 2026 · Ei tallenna eikä lähetä tietoja · Lähteet tarkistettu 16.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin virallinen sovellus</div>
+  <div class="wrap">Hoitajanapuri · Tanelinranta-versio 1.4 · joulukuu 2026 · Ei tallenna tietoja eikä lähetä lasten tietoja · Sää: Ilmatieteen laitos (CC BY 4.0) · Lähteet tarkistettu 16.–18.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin virallinen sovellus</div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastClose" aria-label="Sulje ilmoitus">Sulje</button></div>
@@ -800,6 +896,12 @@ const TASKS = {
 };
 
 const SOURCES = [
+ {t:'Ilmatieteen laitos: avoin data, virallinen ennuste (fmi::forecast::edited::weather::scandinavia::point::simple)', w:'Päivän ehdotuksen tuntiennuste: lämpötila, tuntuu kuin, tuuli, sade, sateen todennäköisyys ja pilvisyys. Lisenssi CC BY 4.0.', u:'https://en.ilmatieteenlaitos.fi/open-data-manual-fmi-wfs-services'},
+ {t:'Ilmatieteen laitos: avoimen datan lisenssi', w:'Lähteeksi mainitaan Ilmatieteen laitos.', u:'https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi'},
+ {t:'NOAA: Solar Calculator – laskentamenetelmä', w:'Auringonnousu, -lasku ja hämärä lasketaan laitteessa; tarkkuus talvella noin minuutti, kesällä muutama minuutti.', u:'https://gml.noaa.gov/grad/solcalc/'},
+ {t:'MTV Uutiset: Kuinka kovissa pakkasissa Suomen kouluissa ulkoillaan?', w:'Virallista pakkasrajaa ei ole; moni koulu käyttää −20 °C:ta ja pakkasen purevuutta.', u:'https://www.mtvuutiset.fi/artikkeli/joko-paukkuvat-pakkasrajat-kuinka-kovissa-pakkasissa-suomen-kouluissa-ulkoillaan/5642586'},
+ {t:'Ilmatieteen laitos ja STUK: UV-säteilyltä suojautuminen', w:'Suojaudu, kun UV-indeksi on 3 tai enemmän; voimakkaimmillaan keskipäivällä. Varjo, vaate ja voide.', u:'https://en.ilmatieteenlaitos.fi/uv-radiation-protection'},
+ {t:'Turun yliopisto, LUMA: Pukeutumisohjeita', w:'Kerrospukeutumisen periaate: kosteutta siirtävä aluskerros, lämmittävä välikerros, tuulelta suojaava pinta.', u:'https://sites.utu.fi/luma/wp-content/uploads/sites/122/2019/04/pukeutumisohjeita.pdf'},
  {t:'Opetushallitus: Varhaiskasvatussuunnitelman perusteet 2022', w:'Velvoittava määräys: oppimisen alueet, leikki, osallisuus ja kuvat kommunikoinnin tukena.', u:'https://www.oph.fi/fi/koulutus-ja-tutkinnot/varhaiskasvatussuunnitelmien-perusteet'},
  {t:'Karvi (2018): Varhaiskasvatuksen laadun arvioinnin perusteet ja suositukset, julkaisut 24:2018', w:'Laadun prosessitekijät ja indikaattorit – Laatupeilin pohja.', u:'https://karvi.fi'},
  {t:'OKM (2016): Iloa, leikkiä ja yhdessä tekemistä – Varhaisvuosien fyysisen aktiivisuuden suositukset', w:'3 h liikkumista päivässä, ulkoilu, istumisen tauotus, ohjattu liikunta.', u:'https://core.ac.uk/download/157586653.pdf'},
@@ -1320,6 +1422,386 @@ function buildPrompt(){
 ['#kKoko','#kTeema','#kExtra'].forEach(s => $(s).addEventListener('input', buildPrompt));
 $('#kCopy').addEventListener('click', () => { if(promptLevel !== 'red') copyText($('#promptOut').value); });
 
+/* ---------- Päivän ehdotus: sää, valo, ulkoiluaika, vaatetus ja aikataulu ----------
+   Sää: Ilmatieteen laitoksen virallinen ennuste (avoin data, CC BY 4.0) haetaan avattaessa.
+   Pyynnössä on vain päiväkodin koordinaatit. Ilman verkkoa sää valitaan käsin. */
+const FMI_URL = 'https://opendata.fmi.fi/wfs';
+const FMI_NS = 'http://xml.fmi.fi/schema/wfs/2.0';
+const WX_PARAMS = 'Temperature,FeelsLike,WindSpeedMS,Precipitation1h,PoP,TotalCloudCover';
+const MONTH_T = [-8,-8,-4,2,9,14,17,15,10,4,-1,-5];   // käsitilan oletus kuukauden mukaan (karkea)
+const DRESS = {1:[8,15,22,28], 2:[5,10,15,20], 3:[4,8,12,15]};    // pukeminen min: kevyt, välikausi, talvi, pakkanen
+const UNDRESS = {1:[5,8,12,15], 2:[3,6,10,12], 3:[3,5,8,10]};     // riisuminen ja märät kuivaukseen
+const LEVEL_TXT = ['kevyet vaatteet','välikausivaatteet','talvivaatteet','pakkasvarustus'];
+const WDAY = ['sunnuntai','maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai'];
+const FLOW_TIPS = [
+  'Porrasta pukeminen: pienimmät ja hitaimmat aloittavat 5 min aiemmin, valmiit lähtevät ulos aikuisen kanssa – eteisessä ei odotella.',
+  'Aina sama pukemisjärjestys kuvakorttina naulakolla: sukat – housut – takki – pipo ja kauluri – kengät – rukkaset.',
+  'Roolit ennen siirtymää: yksi aikuinen eteisessä, yksi ovella ja ulkona vastaanottamassa, yksi auttaa pienimpiä.',
+  'Ennakkovaroitus 5 min ennen ja sama siirtymälaulu tai -loru joka kerta – leikki ehtii loppua omaan tahtiinsa.',
+  'Varusteet lokeroon valmiiksi edellisenä iltapäivänä, märät heti kuivauskaappiin sisääntulon yhteydessä.',
+  'Anna aikaa omatoimisuudelle: aikuinen auttaa vain siinä, mihin lapsi ei vielä pysty. Kiire syntyy siirtymissä, ei toiminnassa.',
+  'Jätä 10 min väljyyttä ennen lounasta. Jos ulkoilu venyy, lyhennä ulkoilua – älä käsienpesua tai ruokarauhaa.',
+  'Iltapäivän haut ulkona: yksi aikuinen portilla kuittaa haut, muut jatkavat leikkiä lasten kanssa.'
+];
+
+let wx = {hours:[], day:null, source:'', updated:null, err:'', manual:false};
+let wxIka = 2, wxGroup = '', wxAdj = 0, wxModel = null, wxBusy = false;
+
+function sunInfo(date, lat, lon){
+  const rad = Math.PI / 180, deg = 180 / Math.PI;
+  const d0 = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+  const T = (d0 / 864e5 + 2440587.5 - 2451545) / 36525;
+  const L0 = (280.46646 + T * (36000.76983 + T * 0.0003032)) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Cc = Math.sin(M * rad) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * M * rad) * (0.019993 - 0.000101 * T) + Math.sin(3 * M * rad) * 0.000289;
+  const lam = L0 + Cc - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136 * T) * rad);
+  const eps = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60 + 0.00256 * Math.cos((125.04 - 1934.136 * T) * rad);
+  const dec = Math.asin(Math.sin(eps * rad) * Math.sin(lam * rad));
+  const y = Math.tan(eps * rad / 2) ** 2;
+  const eqt = 4 * deg * (y * Math.sin(2 * L0 * rad) - 2 * e * Math.sin(M * rad) + 4 * e * y * Math.sin(M * rad) * Math.cos(2 * L0 * rad) - 0.5 * y * y * Math.sin(4 * L0 * rad) - 1.25 * e * e * Math.sin(2 * M * rad));
+  const noon = 720 - 4 * lon - eqt;
+  const ha = z => { const c = (Math.cos(z * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec)); return c > 1 ? null : c < -1 ? 180 : Math.acos(c) * deg; };
+  const base = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const at = m => new Date(base + m * 60000);
+  const h0 = ha(90.833), h6 = ha(96);
+  const elev = t => { const H = ((t - base) / 60000 + eqt + 4 * lon) / 4 - 180; const ce = Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(H * rad); return Math.asin(Math.max(-1, Math.min(1, ce))) * deg; };
+  const ok = h => h != null && h < 180;   // 180 = ei laske (yötön yö tai keskiyön aurinko)
+  return {noon:at(noon), rise:ok(h0) ? at(noon - 4 * h0) : null, set:ok(h0) ? at(noon + 4 * h0) : null, dawn:ok(h6) ? at(noon - 4 * h6) : null, dusk:ok(h6) ? at(noon + 4 * h6) : null,
+          dayMin:h0 == null ? 0 : Math.min(1440, 8 * h0), noDark:h6 === 180, midnightSun:h0 === 180, elev};
+}
+function windChill(T, W){ const v = W * 3.6; if(T > 10 || v < 4.8) return T; return 13.12 + 0.6215 * T - 11.37 * Math.pow(v, 0.16) + 0.3965 * T * Math.pow(v, 0.16); }
+function hm(d){ return d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0'); }
+function atTime(day, s){ const [h, m] = String(s || '0:0').split(':').map(Number); const d = new Date(day); d.setHours(h || 0, m || 0, 0, 0); return d; }
+function addMin(d, m){ return new Date(d.getTime() + m * 60000); }
+function rnd1(x){ return (Math.round(x * 10) / 10).toLocaleString('fi-FI'); }
+function deg0(x){ const r = Math.round(x); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + ' °C'; }
+function sameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function seasonOf(m){ return m === 11 || m <= 1 ? 'talvi' : m <= 4 ? 'kevät' : m <= 7 ? 'kesä' : 'syksy'; }
+
+function targetDay(now){
+  now = now || new Date();
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if(now.getHours() >= 15) d.setDate(d.getDate() + 1);
+  while(d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  return d;
+}
+function dayWord(d){
+  const t = new Date(); const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const diff = Math.round((d - today) / 864e5);
+  return diff === 0 ? 'tänään' : diff === 1 ? 'huomenna' : WDAY[d.getDay()] + 'na';
+}
+
+async function wxFetch(day){
+  const st = atTime(day, '06:00'), en = atTime(day, '17:00');
+  const now = new Date(); const hourNow = new Date(Math.floor(now.getTime() / 36e5) * 36e5);
+  const start = st < hourNow ? hourNow : st;
+  const iso = d => d.toISOString().slice(0, 19) + 'Z';
+  const url = FMI_URL + '?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::forecast::edited::weather::scandinavia::point::simple'
+    + '&latlon=' + HOME.lat.toFixed(4) + ',' + HOME.lon.toFixed(4) + '&timestep=60&starttime=' + iso(start) + '&endtime=' + iso(en) + '&parameters=' + WX_PARAMS;
+  const ctl = ('AbortController' in window) ? new AbortController() : null;
+  const tmr = setTimeout(() => { if(ctl) ctl.abort(); }, 10000);
+  try{
+    const res = await fetch(url, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:ctl ? ctl.signal : undefined});
+    if(!res.ok) throw new Error('palvelin vastasi ' + res.status);
+    return parseFmi(await res.text());
+  } finally { clearTimeout(tmr); }
+}
+function parseFmi(xml){
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if(doc.getElementsByTagName('parsererror').length) throw new Error('vastaus ei ollut luettavissa');
+  const els = doc.getElementsByTagNameNS(FMI_NS, 'BsWfsElement');
+  const map = new Map();
+  for(const el of Array.from(els)){
+    const g = n => { const x = el.getElementsByTagNameNS(FMI_NS, n)[0]; return x ? x.textContent.trim() : ''; };
+    const t = Date.parse(g('Time')), p = g('ParameterName'), v = parseFloat(g('ParameterValue'));
+    if(!Number.isFinite(t) || !p) continue;
+    if(!map.has(t)) map.set(t, {t:new Date(t)});
+    map.get(t)[p] = Number.isFinite(v) ? v : null;
+  }
+  const hours = Array.from(map.values()).sort((a, b) => a.t - b.t).filter(h => h.Temperature != null).map(h => {
+    const W = h.WindSpeedMS == null ? 0 : h.WindSpeedMS;
+    return {t:h.t, T:h.Temperature, F:h.FeelsLike == null ? windChill(h.Temperature, W) : h.FeelsLike, W, P:h.Precipitation1h == null ? 0 : h.Precipitation1h, PoP:h.PoP == null ? 0 : h.PoP, C:h.TotalCloudCover};
+  });
+  if(!hours.length) throw new Error('ennusteessa ei ollut tunteja');
+  return hours;
+}
+function manualHours(day){
+  const T = Number($('#wxT').value), W = Number($('#wxTuuli').value), C = Number($('#wxPilvi').value), s = $('#wxSade').value;
+  const P = s === 'ei' ? 0 : 0.8;
+  const Tx = s === 'lumi' ? Math.min(T, -1) : s === 'ranta' ? Math.max(-1, Math.min(T, 1.5)) : s === 'vesi' ? Math.max(T, 1.5) : T;
+  const out = [];
+  for(let h = 6; h <= 17; h++){ const t = new Date(day); t.setHours(h, 0, 0, 0); out.push({t, T:Tx, F:windChill(Tx, W), W, P, PoP:P ? 90 : 10, C}); }
+  return out;
+}
+function hourAt(hours, t){
+  let best = hours[0];
+  for(const h of hours){ if(h.t <= t) best = h; else break; }
+  return best;
+}
+function hourScore(h, t, sun, month){
+  let s = 100;
+  const F = h.F;
+  if(F < 0) s -= F >= -10 ? -F * 3 : 30 + (-F - 10) * 4.5;
+  if(F > 22) s -= (F - 22) * 8;
+  if(h.P >= 0.1){ s -= h.T <= -1 ? 4 + h.P * 4 : 12 + Math.min(30, h.P * 12); }
+  else if(h.PoP >= 60) s -= 6;
+  if(h.W > 6) s -= (h.W - 6) * 4;
+  const e = sun.elev(t.getTime());
+  s += e > 0 ? 8 : e < -6 ? -15 : -4;
+  if(month >= 3 && month <= 8 && e > 40 && (h.C == null || h.C < 70)) s -= 12;
+  return Math.max(0, s);
+}
+function bestWindow(hours, sun, month, from, to, target, now){
+  let best = null;
+  const minDur = Math.min(45, target);
+  for(let st = new Date(from); addMin(st, minDur) <= to; st = addMin(st, 15)){
+    if(now && st < now) continue;
+    const end = new Date(Math.min(to.getTime(), addMin(st, target).getTime()));
+    const dur = (end - st) / 60000;
+    let sum = 0, n = 0, minF = 99, maxP = 0;
+    for(let t = new Date(st); t < end; t = addMin(t, 15)){ const h = hourAt(hours, t); sum += hourScore(h, t, sun, month); n++; minF = Math.min(minF, h.F); maxP = Math.max(maxP, h.P); }
+    const score = sum / n + dur / target * 15;   // kesto painaa: suositus ulkona vähintään 2 h päivässä
+    if(!best || score > best.score) best = {start:new Date(st), end, dur, score, avg:sum / n, minF, maxP};
+  }
+  return best;
+}
+function windowFacts(hours, w, sun){
+  if(!w) return null;
+  const hs = hours.filter(h => h.t >= addMin(w.start, -59) && h.t < w.end);
+  const use = hs.length ? hs : [hourAt(hours, w.start)];
+  const T = use.reduce((a, h) => a + h.T, 0) / use.length, F = Math.min(...use.map(h => h.F)), W = Math.max(...use.map(h => h.W)), P = use.reduce((a, h) => a + h.P, 0);
+  const light = sun.midnightSun || (sun.rise && w.start >= sun.rise && w.end <= sun.set) ? 'valoisaa' : sun.noDark || (sun.dawn && w.start >= sun.dawn && w.end <= sun.dusk) ? 'osin hämärää' : 'osin pimeää';
+  const pType = T <= -1 ? 'lumisadetta' : T < 1.5 ? 'räntää' : 'sadetta';
+  return {T, F, W, P, light, pType};
+}
+function dressLevel(t){ return t >= 12 ? 0 : t >= 0 ? 1 : t >= -10 ? 2 : 3; }   // samat rajat kuin vaatetusohjeessa
+
+function buildModel(){
+  const day = wx.day, hours = wx.hours; if(!day || !hours.length) return null;
+  const month = day.getMonth(), sun = sunInfo(day, HOME.lat, HOME.lon), now = new Date(), isToday = sameDay(day, now);
+  const R = {lounas:atTime(day, $('#wxLounas').value || '11:00'), lepoA:atTime(day, $('#wxLepoA').value || '12:00'), lepoL:atTime(day, $('#wxLepoL').value || '14:00'), vali:atTime(day, $('#wxVali').value || '14:15')};
+  const dayHours = hours.filter(h => h.t.getHours() >= 7 && h.t.getHours() <= 16 && sameDay(h.t, day));
+  const H = dayHours.length ? dayHours : hours;
+  const minT = Math.min(...H.map(h => h.T)), maxT = Math.max(...H.map(h => h.T)), maxW = Math.max(...H.map(h => h.W)), sumP = H.reduce((a, h) => a + h.P, 0);
+  const amF = Math.min(...H.filter(h => h.t.getHours() >= 9 && h.t.getHours() <= 11).map(h => h.F).concat([99]));
+  const lvl0 = dressLevel(amF < 99 ? amF : Math.min(...H.map(h => h.F)));
+  const undress = UNDRESS[wxIka][lvl0];
+  const dayF = Math.min(...H.map(h => h.F));
+  const target = dayF <= -25 ? 15 : dayF <= -20 ? (wxIka === 1 ? 20 : 30) : dayF <= -15 && wxIka === 1 ? 40 : 75;
+  const amFrom = atTime(day, '09:00');
+  let amTo = addMin(R.lounas, -(undress + 5)); amTo = new Date(Math.floor(amTo.getTime() / 3e5) * 3e5);
+  const pmFrom = addMin(R.vali, 30), pmTo = atTime(day, '16:15');
+  const am = bestWindow(hours, sun, month, amFrom, amTo, target, isToday ? now : null);
+  const pm = bestWindow(hours, sun, month, pmFrom, pmTo, target, isToday ? now : null);
+  const amX = windowFacts(hours, am, sun), pmX = windowFacts(hours, pm, sun);
+  const winF = Math.min(amX ? amX.F : 99, pmX ? pmX.F : 99, 99);
+  const refF = winF < 99 ? winF : dayF;
+  const winT = Math.min(amX ? amX.T : 99, pmX ? pmX.T : 99, 99);
+  const refT = winT < 99 ? winT : Math.min(...H.map(h => h.T));
+  const ct = (refF + refT) / 2;   // vaatetuslämpö: tuulen vaikutus puoliksi – kuori hoitaa tuulen
+  const lvl = dressLevel(ct);
+  const outMin = (am ? am.dur : 0) + (pm ? pm.dur : 0);
+  const dress = Math.max(2, DRESS[wxIka][lvl] + wxAdj);
+  const wet = H.some(h => h.P >= 0.1 && h.T > -1.5) || (sumP >= 0.3 && maxT > -1) || ([10, 11, 0, 1, 2, 3].includes(month) && minT > -1.5 && maxT < 3 && sumP > 0);
+  return {day, month, sun, R, H, minT, maxT, maxW, sumP, am, pm, amX, pmX, refF, ct, lvl, dress, undress, wet, isToday, target, outMin};
+}
+
+function wxPlanSaa(m){
+  if(!m) return $('#pSaa').value;
+  if(m.maxT >= 25) return 'helle';
+  if(m.sumP >= 1 && m.maxT > 1) return 'sade';
+  if(m.refF <= -10 || m.maxT <= -5) return 'pakkanen';
+  if(m.maxT <= 1 || [11, 0, 1, 2].includes(m.month)) return 'lumi';
+  return m.sumP >= 0.5 ? 'sade' : 'pouta';
+}
+function icon(h, sun){
+  const e = sun.elev(h.t.getTime());
+  if(h.P >= 0.1) return h.T <= -1 ? '🌨️' : h.T < 1.5 ? '🌨️' : '🌧️';
+  if(e < -6) return '🌙';
+  if(h.C != null && h.C < 30) return e > 0 ? '☀️' : '🌅';
+  if(h.C != null && h.C < 70) return '⛅';
+  return '☁️';
+}
+function inWin(t, w){ return w && t >= addMin(w.start, -59) && t < w.end; }
+
+function renderWx(){
+  const m = wxModel = buildModel();
+  const d = wx.day || targetDay();
+  $('#wxTitle').textContent = 'Päivän ehdotus – ' + WDAY[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  $('#wxSeason').textContent = seasonOf(d.getMonth()) + (sameDay(d, new Date()) ? '' : ' · ' + dayWord(d));
+  const st = wx.manual ? (wx.err ? 'Säätietoa ei saatu (' + wx.err + '). Sää on valittu käsin.' : 'Sää on valittu käsin.') : wx.updated ? 'Sää: Ilmatieteen laitos · päivitetty ' + hm(wx.updated) : 'Haetaan säätä Ilmatieteen laitokselta…';
+  $('#wxStatus').textContent = st;
+  if(!m){ ['#wxStrip','#wxBest','#wxLight','#wxAlerts','#wxClothes','#wxDress','#wxNext','#wxTimeline','#wxWet'].forEach(s => $(s).innerHTML = ''); return; }
+  const {sun} = m;
+  // tuntinauha
+  $('#wxStrip').innerHTML = m.H.map(h => {
+    const dark = sun.elev(h.t.getTime()) < -0.833;
+    const best = inWin(h.t, m.am) || inWin(h.t, m.pm);
+    return `<div class="wxh${best ? ' best' : ''}${dark ? ' dark' : ''}"><div class="tm">${h.t.getHours()}</div><div class="ic" aria-hidden="true">${icon(h, sun)}</div><b>${deg0(h.T).replace(' °C','°')}</b><div>tuntuu ${deg0(h.F).replace(' °C','°')}</div><div>${Math.round(h.W)} m/s</div>${h.P >= 0.1 ? `<div>${rnd1(h.P)} mm</div>` : ''}</div>`;
+  }).join('');
+  // paras ulkoiluaika
+  const wtxt = (w, x, lbl) => {
+    if(!w) return `<p class="wxsmall">${lbl}: ${m.isToday ? 'aika on jo mennyt' : 'ei sopivaa väliä rytmiin'}</p>`;
+    const short = x.F <= -25 ? ' – sisäliikunta suositeltavampi' : x.F <= -20 ? ' – lyhyt jakso' : x.F >= 25 ? ' – kuuma: varjoon ja juomaa' : '';
+    return `<p style="margin:0 0 6px"><span class="wxbig">${hm(w.start)}–${hm(w.end)}</span> <span class="wxsmall">${lbl}</span><br><span class="wxsmall">${deg0(x.T)}, tuntuu ${deg0(x.F)} · tuuli ${Math.round(x.W)} m/s${x.P >= 0.2 ? ' · ' + x.pType + ' ' + rnd1(x.P) + ' mm' : ''} · ${x.light}${short}</span></p>`;
+  };
+  const tot = m.outMin, totTxt = tot < 60 ? tot + ' min' : Math.floor(tot / 60) + ' h' + (tot % 60 ? ' ' + tot % 60 + ' min' : '');
+  const totNote = m.target < 75 ? 'pakkasen vuoksi lyhyet jaksot – korvaa reippaalla sisäliikunnalla' : tot >= 120 ? 'suositus vähintään 2 h täyttyy' : 'suositus on vähintään 2 h – lisää ulkoilua aamulla tai haun aikaan';
+  $('#wxBest').innerHTML = wtxt(m.am, m.amX, 'aamupäivä') + wtxt(m.pm, m.pmX, 'iltapäivä') + (tot ? `<p class="wxsmall" style="margin:0 0 4px"><b>Ulkona yhteensä ${totTxt}</b> – ${totNote}.</p>` : '') + `<p class="wxsmall" style="margin:0">Valittu valon, tuntuvan lämpötilan, tuulen ja sateen mukaan päivän rytmin sisältä.</p>`;
+  // valo
+  const dl = Math.round(m.sun.dayMin);
+  const twi = m.sun.noDark ? 'yö ei pimene kunnolla' : m.sun.dawn ? 'hämärä ' + hm(m.sun.dawn) + '–' + hm(m.sun.dusk) : '';
+  let light = m.sun.midnightSun ? '<p class="wxbig" style="margin:0 0 6px">☀️ Aurinko ei laske</p>' : m.sun.rise ? `<p style="margin:0 0 6px"><span class="wxbig">☀️ ${hm(m.sun.rise)} – ${hm(m.sun.set)}</span><br><span class="wxsmall">Valoisaa ${Math.floor(dl / 60)} h ${dl % 60} min${twi ? ' · ' + twi : ''}</span></p>` : '<p class="wxsmall">Aurinko ei nouse.</p>';
+  const lightTips = [];
+  const darkAm = m.am && m.sun.rise && m.am.start < m.sun.rise, darkPm = m.pm && m.sun.set && m.pm.end > m.sun.set;
+  if(darkAm || darkPm || (m.sun.dayMin < 420)) lightTips.push('Heijastinliivit kaikille ja aikuisella otsa- tai taskulamppu' + (darkPm ? ' – iltapäivän ulkoilu päättyy pimeässä' : darkAm ? ' – aamupäivän ulkoilu alkaa hämärässä' : ''));
+  if(m.sun.dayMin < 420) lightTips.push('Käytä valoisa aika ulkona – pimeänä vuodenaikana päivänvaloa on vähän.');
+  if(m.sun.dayMin > 1000) lightTips.push('Valoa riittää – ulkoilu voi jatkua haun aikaan pihalla.');
+  $('#wxLight').innerHTML = light + (lightTips.length ? '<ul class="wxlist wxsmall">' + lightTips.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>' : '');
+  // varoitukset
+  const al = [];
+  const F = m.refF, small = wxIka === 1;
+  if(F <= -25) al.push(['r','🥶','Kova pakkanen (tuntuu ' + deg0(F) + '): sisäliikunta. Lyhyt käynti ulkona vain hyvin puettuna.']);
+  else if(F <= -20) al.push(['r','🥶','Pakkanen tuntuu ' + deg0(F) + ': ulkoilu lyhyeksi (' + (small ? 'noin 15–20' : 'noin 20–30') + ' min) tai sisäliikuntaa. Monessa koulussa −20 °C on välituntien raja.']);
+  else if(F <= -15) al.push(['y','❄️','Purevaa (tuntuu ' + deg0(F) + '): ' + (small ? 'alle 3-vuotiaille lyhyet jaksot, ' : '') + 'seuraa poskia, nenää ja sormia – valkoinen läikkä on paleltuman alku.']);
+  else if(F <= -10) al.push(['b','❄️','Pakkasta (tuntuu ' + deg0(F) + '): kasvot suojaan tuulelta, liikkuvat leikit lämmittävät.']);
+  if(F <= -15) al.push(['b','ℹ️','Virallista pakkasrajaa ei ole – noudata päiväkodin omaa ohjetta.']);
+  const nearZero = m.H.some(h => h.T >= -1.5 && h.T <= 1.5), cross = m.minT < 0 && m.maxT > 0, frz = m.H.some(h => h.P >= 0.1 && h.T >= -2 && h.T <= 1);
+  if(frz || cross || (nearZero && [10, 11, 0, 1, 2, 3].includes(m.month))) al.push(['y','⚠️','Liukkausriski: lämpötila nollan tuntumassa (' + deg0(m.minT) + '…' + deg0(m.maxT) + (frz ? ', sadetta' : '') + '). Hiekoitus portaille ja pihan jäisiin kohtiin, aikuisille liukuesteet. Tarkista Ilmatieteen laitoksen jalankulkusää ja varoitukset.']);
+  if(m.maxW >= 14) al.push(['r','💨','Kova tuuli (' + Math.round(m.maxW) + ' m/s): metsäretket ja kota siirretään – oksia voi pudota. Leiki tuulensuojassa.']);
+  else if(m.maxW >= 8) al.push(['y','💨','Navakka tuuli (' + Math.round(m.maxW) + ' m/s): tuulensuojainen pihan osa, kauluri kaulahuivin sijaan.']);
+  if(m.sumP >= 1 && m.maxT > 1) al.push(['b','🌧️','Sadetta noin ' + rnd1(m.sumP) + ' mm päivän aikana: kuravarusteet, ja sisääntuloon aikaa kuivaukselle.']);
+  if(m.maxT >= 25) al.push(['r','🌡️','Hellepäivä (' + deg0(m.maxT) + '): ulkoilu aamupäivään, varjo, juomapullot mukaan, kevyet vaatteet ja hattu.']);
+  const uvSeason = m.month >= 3 && m.month <= 8 && m.sun.elev(m.sun.noon.getTime()) > 35;
+  if(uvSeason && m.H.some(h => h.t.getHours() >= 11 && h.t.getHours() <= 15 && (h.C == null || h.C < 70))) al.push(['y','🧴','UV-säteily: klo 11–15 varjoon. Varjo, vaate ja voide – hattu ja aurinkolasit.']);
+  if(!al.length) al.push(['g','✅','Ei säähuomioita – hyvä päivä pihalle.']);
+  $('#wxAlerts').innerHTML = al.map(a => `<div class="alert ${a[0]}"><span class="ai" aria-hidden="true">${a[1]}</span><span>${esc(a[2])}</span></div>`).join('');
+  // vaatetus
+  const cl = [];
+  const rf = m.ct;
+  if(rf >= 18) cl.push('Kevyet kesävaatteet: t-paita, ohuet housut tai shortsit, lierihattu. Varjo ja vesipullo.');
+  else if(rf >= 12) cl.push('Pitkähihainen, kevyt takki tai fleece, lippis.');
+  else if(rf >= 5) cl.push('Välikausihaalari tai kuoritakki ja -housut, ohut pipo, sormikkaat.');
+  else if(rf >= 0) cl.push('Välikausihaalari ja fleece tai villa väliin, pipo, käsineet.');
+  else if(rf >= -5) cl.push('Toppahaalari ja ohut välikerros, pipo, rukkaset, talvikengät.');
+  else if(rf >= -10) cl.push('Toppahaalari, villa- tai fleecevälikerros, villasukat, lämmin pipo, kauluri ja rukkaset.');
+  else if(rf >= -15) cl.push('Villakerrasto alle, toppahaalari, kypärämyssy, kauluri ja lämpimät rukkaset – villasormikkaat rukkasten alle.');
+  else cl.push('Kaikki kerrokset: villakerrasto, toppahaalari, kypärämyssy, kauluri kasvoille, kahdet rukkaset. Lyhyet jaksot ja tauot sisällä.');
+  const rainy = m.H.some(h => h.P >= 0.1 && h.T > 1.5), slushy = m.H.some(h => h.P >= 0.1 && h.T > -1.5 && h.T <= 1.5) || (nearZero && [10, 11, 0, 1, 2, 3].includes(m.month)), snowy = m.H.some(h => h.P >= 0.1 && h.T <= -1.5);
+  if(rainy) cl.push('Sade: kurahousut ja -takki, kumisaappaat ja villasukat.');
+  if(slushy) cl.push('Nollakeli tai märkä lumi: vedenpitävä pinta – kurahousut toppahousujen päälle tai vedenpitävä haalari, vedenpitävät rukkaset ja kuivat varalle.');
+  if(snowy && rf < 0) cl.push('Lumileikit: lahkeet kenkien päälle, rukkasten varret hihan alle.');
+  if(m.maxW >= 8 && rf < 10) cl.push('Tuuli: kauluri tai tuubihuivi kaulahuivin sijaan.');
+  if(small && rf < 12) cl.push('Alle 3-vuotiaat liikkuvat vähemmän: yksi kerros enemmän kuin isommille.');
+  cl.push('Aikuiselle sama kerrosperiaate' + (slushy || cross ? ' ja liukuesteet kenkiin.' : '.'));
+  $('#wxClothes').innerHTML = '<ul class="wxlist">' + cl.map(t => `<li>${esc(t)}</li>`).join('') + '</ul><p class="src">Kerrosperiaate: aluskerros siirtää kosteutta, välikerros (villa, fleece) lämmittää ja kuori suojaa tuulelta ja kosteudelta. Väljä lämmittää. Lapsen oma tuntemus ja liikkumisen määrä ratkaisevat.</p>';
+  // pukeminen
+  const groupTxt = wxGroup ? esc(wxGroup) + ' · ' + esc(IKA[wxIka]) : esc(IKA[wxIka]) + ' (oletus)';
+  $('#wxDress').innerHTML = `<div class="wxdress"><span>${groupTxt}: <b>${LEVEL_TXT[m.lvl]}</b>, pukeminen noin <b>${m.dress} min</b>, riisuminen ja kuivaukseen noin ${m.undress} min</span><span class="row noprint"><button class="btn small" id="wxMinus" aria-label="Lyhennä pukemisaikaa 5 minuutilla">−5</button><button class="btn small" id="wxPlus" aria-label="Pidennä pukemisaikaa 5 minuutilla">+5 min</button></span></div><p class="src">Pukemisaika on kokemusperäinen arvio koko ryhmälle. Säädä oman ryhmän mukaan – säätö on voimassa tämän avauskerran.</p>`;
+  $('#wxMinus').addEventListener('click', () => { wxAdj -= 5; renderWx(); });
+  $('#wxPlus').addEventListener('click', () => { wxAdj += 5; renderWx(); });
+  renderTimeline();
+  // märät vaatteet
+  if(m.wet){
+    const dry = m.pm ? hm(m.pm.start) : 'iltapäivään';
+    $('#wxWet').innerHTML = `<ul class="wxlist"><li>Kuivauskaappi päälle heti aamupäivän ulkoilun jälkeen, niin varusteet ehtivät kuivua ennen iltapäivän ulkoilua (klo ${esc(dry)}). Kuivumisaika vaihtelee kaapin ja varusteiden mukaan.</li><li>Iltapäivään kuivat rukkaset ja villasukat – varapari lokeroon.</li><li>Märät kengät kuivumaan kärjet ylöspäin, pohjalliset irti.</li></ul><div class="row noprint" style="margin-top:8px"><button class="btn small" id="wxHomeMsg">Kopioi varavaatemuistutus kotiin</button></div><p class="src">Ryhmätason viesti ilman nimiä. Lähetä päiväkodin virallista viestintäkanavaa pitkin.</p>`;
+    $('#wxHomeMsg').addEventListener('click', () => copyText(homeMsg(m)));
+  } else {
+    $('#wxWet').innerHTML = '<p class="wxsmall" style="margin:0">Kuiva päivä: tavallinen tuuletus riittää. Tarkista silti lumileikkien jälkeen rukkaset ja sukat.</p>';
+  }
+}
+function homeMsg(m){
+  const when = dayWord(m.day);
+  const what = m.maxT > 1.5 && m.sumP >= 0.3 ? 'sadetta' : 'märkää lunta tai nollakeliä';
+  return 'Hei! ' + when.charAt(0).toUpperCase() + when.slice(1) + ' on luvassa ' + what + ' (' + deg0(m.minT) + '…' + deg0(m.maxT) + '). Muistattehan lokeroon varalle villasukat, rukkaset ja kuravaatteet. Kiitos! – ' + (wxGroup ? wxGroup : 'ryhmän henkilökunta');
+}
+function timelineEvents(m){
+  const ev = [];
+  if(m.am){ ev.push({t:addMin(m.am.start, -m.dress), l:'Pukeminen alkaa', k:'ulos', dress:true}); ev.push({t:m.am.start, l:'Ulos', k:'ulos'}); ev.push({t:m.am.end, l:'Sisään – riisuminen, märät kuivaukseen'}); }
+  ev.push({t:addMin(m.R.lounas, -5), l:'Käsienpesu', k:'pesu'});
+  ev.push({t:m.R.lounas, l:'Lounas', k:'syo'});
+  ev.push({t:m.R.lepoA, l:'Lepo ja rauhoittuminen', k:'lepo'});
+  ev.push({t:m.R.lepoL, l:'Lepo päättyy'});
+  ev.push({t:m.R.vali, l:'Välipala', k:'syo'});
+  if(m.pm){ ev.push({t:addMin(m.pm.start, -m.dress), l:'Pukeminen alkaa', k:'ulos', dress:true}); ev.push({t:m.pm.start, l:'Ulos', k:'ulos'}); ev.push({t:m.pm.end, l:'Sisään – haut jatkuvat'}); }
+  return ev.sort((a, b) => a.t - b.t);
+}
+function renderTimeline(){
+  const m = wxModel; if(!m) return;
+  const ev = timelineEvents(m), now = new Date();
+  const next = m.isToday ? ev.find(e => e.t > now) : null;
+  $('#wxTimeline').innerHTML = ev.map(e => `<li class="${m.isToday && e.t <= now ? 'past' : ''}${e === next ? ' next' : ''}${e.dress ? ' dress' : ''}"><time>${hm(e.t)}</time><span>${esc(e.l)}</span></li>`).join('');
+  if(next){
+    const mins = Math.round((next.t - now) / 60000);
+    const trK = next.k && TRANS.find(x => x.k === next.k) ? next.k : '';
+    $('#wxNext').innerHTML = `Seuraavaksi klo ${hm(next.t)}: ${esc(next.l)} – ${mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min'}${trK ? ` <button class="btn small noprint" id="wxTr">Siirtymäajastin</button>` : ''}`;
+    if(trK) $('#wxTr').addEventListener('click', () => trPreset(trK, Math.min(5, Math.max(1, mins))));
+  } else {
+    $('#wxNext').textContent = m.isToday ? 'Päivän rytmi on käyty läpi.' : 'Aikataulu ' + dayWord(m.day) + ':';
+  }
+}
+function trPreset(k, mins){
+  const i = TRANS.findIndex(x => x.k === k); if(i >= 0){ trSel = TRANS[i]; $$('.pick').forEach(x => x.setAttribute('aria-pressed', Number(x.dataset.i) === i ? 'true' : 'false')); }
+  const d = DURS.reduce((a, b) => Math.abs(b - mins) < Math.abs(a - mins) ? b : a, DURS[0]);
+  trDur = d; $$('.dur').forEach(x => x.setAttribute('aria-pressed', Number(x.dataset.d) === d ? 'true' : 'false'));
+  show('siirtyma');
+  toast('Siirtymä valittu: ' + trSel.l + ', ' + d + ' min. Käynnistä ajastin, kun ryhmä on valmis.');
+}
+async function wxLoad(){
+  if(wxBusy) return; wxBusy = true;
+  wx.day = targetDay();
+  $('#wxStatus').textContent = 'Haetaan säätä Ilmatieteen laitokselta…';
+  try{
+    wx.hours = await wxFetch(wx.day); wx.manual = false; wx.err = ''; wx.updated = new Date();
+    $('#wxManual').hidden = true;
+  }catch(e){
+    wx.err = e && e.name === 'AbortError' ? 'yhteys aikakatkaistiin' : (e && e.message && !/fetch/i.test(e.message) ? e.message : 'ei verkkoyhteyttä');
+    wx.manual = true; $('#wxManual').hidden = false; wx.hours = manualHours(wx.day);
+  }finally{ wxBusy = false; }
+  renderWx();
+}
+function wxManualChanged(){ wx.manual = true; wx.err = ''; wx.day = wx.day || targetDay(); wx.hours = manualHours(wx.day); renderWx(); }
+function wxInit(){
+  const sel = $('#wxRyhma');
+  GROUPS.forEach(g => { const o = document.createElement('option'); o.value = g.n; o.textContent = g.n + ' (' + g.ika + ')'; sel.appendChild(o); });
+  sel.addEventListener('change', () => { const g = GROUPS.find(x => x.n === sel.value); wxGroup = g ? g.n : ''; wxIka = g ? g.c : 2; renderWx(); });
+  $('#wxT').value = MONTH_T[new Date().getMonth()];
+  ['#wxT','#wxSade','#wxTuuli','#wxPilvi'].forEach(s => $(s).addEventListener('change', wxManualChanged));
+  ['#wxLounas','#wxLepoA','#wxLepoL','#wxVali'].forEach(s => $(s).addEventListener('change', renderWx));
+  $('#wxRefresh').addEventListener('click', wxLoad);
+  $('#wxManToggle').addEventListener('click', () => {
+    const man = $('#wxManual'); man.hidden = !man.hidden;
+    if(!man.hidden) wxManualChanged();
+    else if(wx.manual && !wx.err) wxLoad();
+  });
+  $('#wxTips').innerHTML = FLOW_TIPS.map(t => `<li>${esc(t)}</li>`).join('');
+  $('#wxPlan').addEventListener('click', () => {
+    if(wxGroup) $('#pRyhma').value = wxGroup;
+    $('#pIka').value = String(wxIka);
+    const s = wxPlanSaa(wxModel); $('#pSaa').value = s;
+    newPlan();
+    const m = wxModel;
+    if(m){ const t = [m.am ? hm(m.am.start) + '–' + hm(m.am.end) : '', m.pm ? hm(m.pm.start) + '–' + hm(m.pm.end) : ''].filter(Boolean).join(' ja '); if(t){ planNote = [planNote, 'Ulkoilu klo ' + t + ' (Päivän ehdotus, ' + dayWord(m.day) + ').'].filter(Boolean).join(' '); renderPlan(); } }
+    show('suunnitelma');
+    toast('Ohjelma tehty säätilan mukaan: ' + SAA[s].toLowerCase() + '. Voit vaihtaa yksittäisiä kohtia.');
+  });
+  $('#wxIndoor').addEventListener('click', () => {
+    const list = A.filter(x => x.p !== 'ulko' && x.l === 2 && x.ika.includes(wxIka));
+    const pick = list.slice().sort(() => Math.random() - 0.5).slice(0, 4);
+    $('#wxIndoorList').innerHTML = pick.length ? '<ul class="wxlist" style="margin-top:10px">' + pick.map(x => `<li><b>${esc(x.n)}</b> · ${x.min} min – ${esc(x.k)}</li>`).join('') + '</ul><p class="src">Reipasta liikuntaa sisällä, kun ulkoilu jää lyhyeksi. Lisää Leikkipankissa.</p>' : '<p class="wxsmall">Ei sisäliikuntaleikkejä tälle ikäryhmälle.</p>';
+  });
+  setInterval(() => { if(wxModel && wxModel.isToday) renderTimeline(); }, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState !== 'visible') return;
+    const stale = !wx.updated || Date.now() - wx.updated.getTime() > 3600000 || !sameDay(targetDay(), wx.day || new Date(0));
+    if(!wx.manual && stale) wxLoad();
+  });
+  wx.day = targetDay();
+  renderWx();
+  wxLoad();
+}
+
 /* ---------- Lähteet ---------- */
 $('#srcList').innerHTML = SOURCES.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span class="what">${esc(s.w)}</span></li>`).join('');
 
@@ -1474,6 +1956,7 @@ newPlan();
 renderBank();
 renderMap();
 buildPrompt();
+wxInit();
 show(location.hash.slice(1) || 'tanaan');
 
 /* ---------- Kotivalikkoversio: vain kun sivu avataan verkko-osoitteesta ----------

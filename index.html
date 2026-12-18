@@ -285,6 +285,41 @@ details.wxd summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:32
 .wxtips{margin:8px 0 0;padding-left:20px}
 .wxtips li{margin:4px 0}
 .wxdress{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* Henkilöstö ja resurssit */
+input[type=date]{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:44px;font:inherit}
+.hsh{margin:16px 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hsres{margin-top:14px}
+.hsnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hsnum{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.hsnum b{display:block;font-family:var(--round);font-size:1.6rem;line-height:1.1}
+.hsnum span{font-size:.8rem;color:var(--muted)}
+.hsnum.ok{background:var(--green-soft)}
+.hsnum.bad{background:var(--red-bg)}
+.hsnum.tight{background:var(--yellow-bg)}
+.hsfac{display:grid;gap:8px}
+.hsfac .fac{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.hsfac .fac label{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer;flex:1}
+.hsfac .fac small{display:block;color:var(--muted);font-size:.8rem}
+.hsfac .fac input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+.hsfac .fac input[type=number]{width:72px;min-height:38px;padding:6px 8px;flex:none}
+.hsfac .w{font-size:.78rem;color:var(--muted);white-space:nowrap;flex:none}
+.hsseg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.hscols{display:grid;gap:10px;margin-top:12px}
+@media(min-width:760px){.hscols{grid-template-columns:repeat(3,1fr)}}
+.hscols2{display:grid;gap:10px;margin-top:12px}
+@media(min-width:700px){.hscols2{grid-template-columns:1fr 1fr}}
+.hsfs{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0}
+.hsfs legend{font-weight:700;font-size:.9rem;padding:0 4px}
+.hsfs label{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;margin:6px 0;cursor:pointer}
+.hsfs input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;margin-top:1px}
+.hsmemo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;background:var(--bg)}
+.hssteps{margin:6px 0 0;padding-left:22px}
+.hssteps li{margin:8px 0}
+.hssteps li b{display:block}
+.hssteps li span{color:var(--muted);font-size:.93rem}
+#v-henkilosto [hidden]{display:none!important}
+#v-henkilosto .fields > div{min-width:0}
+#v-henkilosto input[type=time],#v-henkilosto input[type=date]{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
@@ -326,6 +361,7 @@ details.wxd summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:32
     <button class="tab" role="tab" data-tab="tilanteet">Lapsen puolella</button>
     <button class="tab" role="tab" data-tab="siirtyma">Siirtymäapuri</button>
     <button class="tab" role="tab" data-tab="laatupeili">Laatupeili</button>
+    <button class="tab" role="tab" data-tab="henkilosto">Henkilöstö</button>
     <button class="tab" role="tab" data-tab="kehote">Vihreä kehotepaja</button>
     <button class="tab" role="tab" data-tab="lahteet">Lähteet</button>
   </div>
@@ -603,6 +639,110 @@ details.wxd summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:32
   </div>
 </section>
 
+<!-- HENKILÖSTÖ -->
+<section class="view" id="v-henkilosto" aria-labelledby="h-henkilosto">
+  <h2 id="h-henkilosto">Henkilöstö ja resurssit</h2>
+  <p class="lead">Mitoituslaskuri, kuormitusarvio, perusteluteksti lisäresurssipyyntöön sekä toimintamallit akuuttiin ja pitkittyneeseen vajaukseen. Vain lukumääriä: ei nimiä, diagnooseja eikä lapsikohtaisia tietoja. Mitään ei tallenneta.</p>
+
+  <div class="alert r" style="margin-top:12px"><span class="ai" aria-hidden="true">🚨</span><span><b>Jos lasten turvallisuus on vaarassa juuri nyt:</b> kutsu apua naapuriryhmästä ja esihenkilöltä, kokoa lapset samaan tilaan aikuisen näköpiiriin, laske lapset. Hätätilanteessa 112. Laskurit ja tekstit vasta sen jälkeen.</span></div>
+
+  <div class="stack" style="margin-top:14px">
+    <div class="card">
+      <h3>Mitoituslaskuri</h3>
+      <p class="src" style="margin-top:-4px">Varhaiskasvatuslaki 35 § ja varhaiskasvatusasetus 1 §: 1 aikuinen / 4 alle 3-vuotiasta, 1 / 7 kolme vuotta täyttänyttä yli 5 h päivässä, 1 / 13 kolme vuotta täyttänyttä enintään 5 h päivässä.</p>
+      <div class="fields f3" style="margin-top:10px">
+        <div><label class="f" for="hsTaso">Tarkastelu</label><select id="hsTaso"><option value="pk">Päiväkoti</option><option value="ryhma">Ryhmä</option></select></div>
+        <div><label class="f" for="hsRyhma">Ryhmä (valinnainen)</label><select id="hsRyhma"><option value="">–</option></select></div>
+        <div><label class="f" for="hsAika">Ajankohta</label><input type="time" id="hsAika"></div>
+      </div>
+      <h4 class="hsh">Lapset paikalla</h4>
+      <div class="fields f3">
+        <div><label class="f" for="hsU3">Alle 3-vuotiaat</label><input type="number" id="hsU3" min="0" max="300" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="hsO3">3 v+, yli 5 h/pv</label><input type="number" id="hsO3" min="0" max="300" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="hsP3">3 v+, enint. 5 h/pv</label><input type="number" id="hsP3" min="0" max="300" value="0" inputmode="numeric"></div>
+      </div>
+      <p class="src">3 v+ = kolme vuotta täyttäneet. Laki tarkastelee mitoitusta koko päiväkodin tasolla. Enintään 5 h/pv: esimerkiksi esiopetuksen lisäksi täydentävässä varhaiskasvatuksessa olevat. Esiopetuksen aikaa ei lasketa varhaiskasvatuksen mitoitukseen.</p>
+      <h4 class="hsh">Lapsen tuki</h4>
+      <div class="fields f3">
+        <div><label class="f" for="hsTuki">Tehostettu tai erityinen tuki, ei avustajaa</label><input type="number" id="hsTuki" min="0" max="50" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="hsKerroin">Lasketaan (kunnan käytäntö)</label><select id="hsKerroin"><option value="1.5">1,5 paikkaa</option><option value="2" selected>2 paikkaa</option><option value="3">3 paikkaa</option></select></div>
+        <div><label class="f" for="hsTukiIka">Tukea saavat pääosin</label><select id="hsTukiIka"><option value="7">3 v+</option><option value="4">alle 3 v</option></select></div>
+      </div>
+      <p class="src">Laki edellyttää, että tuen tarpeessa oleva lapsi otetaan huomioon lasten tai henkilöstön määrässä, jollei hänelle ole avustajaa. Tapaa ei ole säädetty – tarkista Seinäjoen käytäntö esihenkilöltä. Lapset, joilla on avustaja, lasketaan tavallisesti.</p>
+      <h4 class="hsh">Aikuiset paikalla</h4>
+      <div class="fields f3">
+        <div><label class="f" for="hsStaff">Mitoitukseen laskettavat</label><input type="number" id="hsStaff" min="0" max="80" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="hsAvust">Avustajat</label><input type="number" id="hsAvust" min="0" max="30" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="hsHarj">Harjoittelijat</label><input type="number" id="hsHarj" min="0" max="30" value="0" inputmode="numeric"></div>
+      </div>
+      <p class="src">Mitoitukseen lasketaan kasvatus-, opetus- ja hoitotehtävissä olevat: varhaiskasvatuksen opettajat, sosionomit ja lastenhoitajat sekä heidän sijaisensa. Avustajaa ei lueta mitoitukseen. Opintoihin kuuluvaa harjoittelua suorittava ei kuulu mitoitukseen.</p>
+      <div id="hsResult" class="hsres"></div>
+    </div>
+
+    <div class="card">
+      <h3>Kuormitusarvio – tarvitaanko enemmän kuin lain minimi?</h3>
+      <p class="src" style="margin-top:-4px">Lain mitoitus on vähimmäistaso. Alla olevat tekijät lisäävät työkalun arvion mukaan aikuisten tarvetta. Painot ovat kokemusperäisiä arvioita, eivät lain vaatimuksia.</p>
+      <div id="hsFactors" class="hsfac"></div>
+      <div id="hsLoad" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Perusteluteksti lisäresurssipyyntöön</h3>
+      <p class="src" style="margin-top:-4px">Ryhmätason teksti esihenkilölle laskurin luvuista. Valitse tilanne ja rastita kohdat. Älä lisää lasten nimiä tai diagnooseja.</p>
+      <div class="seg hsseg" role="group" aria-label="Vajauksen tyyppi" style="margin-top:8px">
+        <button data-hsk="akuutti" aria-pressed="true">Akuutti</button><button data-hsk="pitkittynyt" aria-pressed="false">Pitkittynyt</button>
+      </div>
+      <div class="fields f3" style="margin-top:10px" id="hsWhenA">
+        <div><label class="f" for="hsPvm">Päivä</label><input type="date" id="hsPvm"></div>
+        <div><label class="f" for="hsKlo1">Klo alkaen</label><input type="time" id="hsKlo1"></div>
+        <div><label class="f" for="hsKlo2">Klo asti</label><input type="time" id="hsKlo2"></div>
+      </div>
+      <div class="fields f3" style="margin-top:10px" id="hsWhenP" hidden>
+        <div><label class="f" for="hsPaivat">Vajauspäiviä viimeisen 4 viikon aikana</label><input type="number" id="hsPaivat" min="0" max="20" value="0" inputmode="numeric"></div>
+        <div><label class="f" for="hsKesto">Tilanne on jatkunut</label><select id="hsKesto"><option value="noin kaksi viikkoa">noin 2 viikkoa</option><option value="noin kuukauden">noin kuukauden</option><option value="yli kuukauden">yli kuukauden</option><option value="toistuvasti koko toimintakauden">toistuvasti koko toimintakauden</option></select></div>
+        <div><label class="f" for="hsSyy">Arvioitu syy</label><select id="hsSyy"><option value="sairauspoissaolot ja sijaisten puute">sairauspoissaolot, sijaisia ei saada</option><option value="avoimet tehtävät">avoimet tehtävät täyttämättä</option><option value="lapsimäärän kasvu">lapsimäärä kasvanut</option><option value="tuen tarpeiden lisääntyminen">tuen tarpeet lisääntyneet</option><option value="useita syitä">useita syitä</option></select></div>
+      </div>
+      <div class="hscols">
+        <fieldset class="hsfs"><legend>Vaikutukset lapsiin</legend><div id="hsImpacts"></div></fieldset>
+        <fieldset class="hsfs"><legend>Jo tehty</legend><div id="hsDone"></div></fieldset>
+        <fieldset class="hsfs"><legend>Pyydän</legend><div id="hsAsk"></div></fieldset>
+      </div>
+      <label class="f" for="hsMemo" style="margin-top:12px">Valmis teksti</label>
+      <textarea id="hsMemo" rows="14" readonly class="hsmemo"></textarea>
+      <div class="row noprint" style="margin-top:8px"><button class="btn primary" id="hsCopy">Kopioi teksti</button><button class="btn" id="hsLogCopy">Kopioi viikkolokin pohja</button></div>
+      <p class="src">Teksti ei korvaa Seinäjoen omaa epäkohtailmoituslomaketta, jos sellainen on käytössä. Lisää oma nimesi ja lähetä työpaikalla sovittua kanavaa pitkin.</p>
+    </div>
+
+    <div class="card">
+      <h3>Akuutti vajaus – toimintamalli tänään</h3>
+      <ol class="hssteps" id="hsAcute"></ol>
+      <div class="hscols2">
+        <div class="wxbox"><h4 class="hsh" style="margin-top:0">Säilyy aina</h4><ul class="wxlist" id="hsKeep"></ul></div>
+        <div class="wxbox"><h4 class="hsh" style="margin-top:0">Siirretään toiseen päivään</h4><ul class="wxlist" id="hsDrop"></ul></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pitkittynyt vajaus – toimintamalli</h3>
+      <ol class="hssteps" id="hsLong"></ol>
+    </div>
+
+    <div class="card">
+      <h3>Harjoittelija vajaustilanteessa</h3>
+      <div class="hscols2">
+        <div class="wxbox"><h4 class="hsh" style="margin-top:0">Sopii ohjaajan läsnä ollessa</h4><ul class="wxlist" id="hsTrYes"></ul></div>
+        <div class="wxbox"><h4 class="hsh" style="margin-top:0">Ei harjoittelijalle</h4><ul class="wxlist" id="hsTrNo"></ul></div>
+      </div>
+      <ul class="wxlist" id="hsTrNote" style="margin-top:10px"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Tukea tarvitsevat lapset vajaustilanteessa</h3>
+      <ul class="wxlist" id="hsSupport"></ul>
+    </div>
+  </div>
+</section>
+
 <!-- KEHOTEPAJA -->
 <section class="view" id="v-kehote" aria-labelledby="h-kehote">
   <h2 id="h-kehote">Vihreä kehotepaja</h2>
@@ -663,7 +803,7 @@ details.wxd summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:32
 </main>
 
 <footer class="foot">
-  <div class="wrap">Hoitajanapuri · Tanelinranta-versio 1.4 · joulukuu 2026 · Ei tallenna tietoja eikä lähetä lasten tietoja · Sää: Ilmatieteen laitos (CC BY 4.0) · Lähteet tarkistettu 16.–18.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin virallinen sovellus</div>
+  <div class="wrap">Hoitajanapuri · Tanelinranta-versio 1.5 · joulukuu 2026 · Ei tallenna tietoja eikä lähetä lasten tietoja · Sää: Ilmatieteen laitos (CC BY 4.0) · Lähteet tarkistettu 16.–18.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin virallinen sovellus</div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastClose" aria-label="Sulje ilmoitus">Sulje</button></div>
@@ -896,6 +1036,12 @@ const TASKS = {
 };
 
 const SOURCES = [
+ {t:'Varhaiskasvatuslaki 540/2018: 35–36 § ja 57 a–57 b §', w:'Henkilöstön mitoitus, tuen tarpeessa olevan lapsen huomioiminen, avustajaa ei lueta mitoitukseen, ei poikkeamista henkilöstön poissaolojen vuoksi, henkilökunnan ilmoitusvelvollisuus.', u:'https://www.finlex.fi/fi/lainsaadanto/2018/540'},
+ {t:'Valtioneuvoston asetus varhaiskasvatuksesta 753/2018, 1 §', w:'Suhdeluvut: 1/4 alle 3-vuotiaat, 1/7 kolme vuotta täyttäneet yli 5 h, 1/13 enintään 5 h.', u:'https://www.finlex.fi/fi/lainsaadanto/2018/753'},
+ {t:'Eduskunnan sivistysvaliokunta, mietintö SiVM 1/2021 vp', w:'Poissaoloja ei korvata siirroilla käyttäen mitoitukseen kuulumatonta henkilöstöä, kuten avustajia; järjestäjällä oltava toimivat sijaisjärjestelyt.', u:'https://www.eduskunta.fi/pdf/SiVM+1/2021'},
+ {t:'Opetushallitus: lapsen tuki varhaiskasvatuksessa', w:'Tehostettua tai erityistä tukea saava lapsi otetaan huomioon henkilöstön mitoituksessa.', u:'https://www.oph.fi/en/node/14048'},
+ {t:'JHL: Ilmoitusvelvollisuus varhaiskasvatuksen toteuttamiseen kohdistuvasta epäkohdasta', w:'Ilmoituksen eteneminen: toimipaikka, johtava viranhaltija, valvontaviranomainen.', u:'https://www.jhl.fi/app/uploads/2023/03/Ilmoitusvelvollisuus-varhaiskasvatuksen-toteuttamiseen-kohdistuvasta-epakohdasta-1.pdf'},
+ {t:'Työturvallisuuslaki 738/2002: 8, 10 ja 25 §', w:'Työnantajan huolehtimisvelvoite, vaarojen arviointi sekä terveyttä vaarantavan kuormituksen selvittäminen ja vähentäminen.', u:'https://www.finlex.fi/fi/lainsaadanto/2002/738'},
  {t:'Ilmatieteen laitos: avoin data, virallinen ennuste (fmi::forecast::edited::weather::scandinavia::point::simple)', w:'Päivän ehdotuksen tuntiennuste: lämpötila, tuntuu kuin, tuuli, sade, sateen todennäköisyys ja pilvisyys. Lisenssi CC BY 4.0.', u:'https://en.ilmatieteenlaitos.fi/open-data-manual-fmi-wfs-services'},
  {t:'Ilmatieteen laitos: avoimen datan lisenssi', w:'Lähteeksi mainitaan Ilmatieteen laitos.', u:'https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi'},
  {t:'NOAA: Solar Calculator – laskentamenetelmä', w:'Auringonnousu, -lasku ja hämärä lasketaan laitteessa; tarkkuus talvella noin minuutti, kesällä muutama minuutti.', u:'https://gml.noaa.gov/grad/solcalc/'},
@@ -929,7 +1075,7 @@ const SOURCES = [
 ];
 
 /* ---------- Navigointi ---------- */
-const VIEWS = ['tanaan','suunnitelma','kartta','leikit','tilanteet','siirtyma','laatupeili','kehote','lahteet'];
+const VIEWS = ['tanaan','suunnitelma','kartta','leikit','tilanteet','siirtyma','laatupeili','henkilosto','kehote','lahteet'];
 function show(id){
   if(!VIEWS.includes(id)) id = 'tanaan';
   $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
@@ -1802,6 +1948,222 @@ function wxInit(){
   wxLoad();
 }
 
+/* ---------- Henkilöstö ja resurssit ----------
+   Mitoitus: varhaiskasvatuslaki 35 § ja varhaiskasvatusasetus 753/2018 1 §.
+   Vain lukumääriä. Ei nimiä, ei lapsikohtaisia tietoja, ei tallennusta. */
+const HS_FACTORS = [
+  {k:'retki', l:'Retki, metsäpäivä tai toimintaa veden tai jään lähellä', w:1, n:false, why:'Pienryhmille omat aikuiset ja yksi valvomaan kokonaisuutta.'},
+  {k:'uudet', l:'Uusia lapsia tutustumassa tai aloittamassa', w:0.25, n:true, why:'Tutustuva lapsi tarvitsee tutun aikuisen lähelle.'},
+  {k:'sijainen', l:'Sijaisia, jotka eivät tunne ryhmää', w:0.25, n:true, why:'Perehdytys ja vieraat rutiinit vievät työpanosta.'},
+  {k:'harjoittelija', l:'Harjoittelijoita perehdytysvaiheessa', w:0.25, n:true, why:'Ohjaus vie ohjaajan aikaa; harjoittelija ei kuulu mitoitukseen.'},
+  {k:'talvi', l:'Talvipukeminen alle 3-vuotiaiden kanssa', w:0.25, n:false, why:'Pukeminen ja riisuminen vievät moninkertaisesti aikaa.'},
+  {k:'erityis', l:'Ruokailun tai lääkehoidon erityisjärjestelyjä', w:0.25, n:false, why:'Vaatii yhden aikuisen keskittymisen ruokailussa.'},
+  {k:'tauot', l:'Aikuisten lounastauot osuvat toiminnan ajalle', w:0.5, n:false, why:'Taukojen aikana paikalla on vähemmän aikuisia.'}
+];
+const HS_IMPACTS = [
+  'Valvonta ja turvallisuus heikentyivät (esim. ulkoilussa tai siirtymissä)',
+  'Perushoito oli kiireistä (ruokailu, lepo, wc, pukeminen)',
+  'Ulkoilu lyheni tai jäi pois',
+  'Suunniteltu pedagoginen toiminta jäi toteutumatta',
+  'Lasten tukitoimet eivät toteutuneet suunnitellusti',
+  'Retki tai muu erityinen toiminta peruttiin',
+  'Aikuisten tauot jäivät pitämättä',
+  'Siirtymät olivat kiireisiä ja levottomia'
+];
+const HS_DONE = [
+  'Asiasta ilmoitettiin esihenkilölle',
+  'Sijaista pyydettiin, mutta sitä ei saatu',
+  'Resursseja kohdennettiin talon sisällä',
+  'Toimintaa kevennettiin ja ei-välttämätön siirrettiin',
+  'Ruokailu ja pukeminen porrastettiin',
+  'Huoltajia tiedotettiin esihenkilön päätöksellä',
+  'Tilanne kirjattiin (kellonajat, lapsimäärät, henkilöstö)'
+];
+const HS_ASK = [
+  {t:'Sijainen ilmoitetulle ajalle', m:'akuutti'},
+  {t:'Lisäresurssi tai varahenkilö', m:'pitkittynyt'},
+  {t:'Avustajan tarpeen arviointi yhdessä varhaiskasvatuksen erityisopettajan kanssa', m:''},
+  {t:'Ryhmärakenteen ja lapsimäärän tarkistus', m:'pitkittynyt'},
+  {t:'Kirjallinen vastaus siitä, mihin toimenpiteisiin ryhdytään', m:'pitkittynyt'},
+  {t:'Kuormitustekijöiden selvitys yhdessä työsuojelun kanssa', m:''},
+  {t:'Tämän tekstin käsittely varhaiskasvatuslain 57 a §:n mukaisena ilmoituksena', m:'pitkittynyt'}
+];
+const HS_ACUTE = [
+  ['Ilmoita heti ja pyydä sijainen', 'Esihenkilölle tai varajohtajalle heti, kun vaje on tiedossa. Mitoituksesta ei saa poiketa henkilöstön poissaolojen vuoksi.'],
+  ['Katso koko talon tilanne', 'Mitoitus tarkastellaan päiväkotikohtaisesti: voiko joku siirtyä ryhmään, jossa vaje on suurin? Avustajaa ei käytetä paikkaamaan ryhmän henkilöstövajetta – hän on tuen tarpeessa olevaa lasta varten.'],
+  ['Turvallisuus ensin', 'Lapset lasketaan jokaisessa siirtymässä. Riskikohteet (lampi, jäät, retket) perutaan. Yhteisulkoilu vain, jos aikuisia riittää valvomaan koko alueen.'],
+  ['Kevennä, älä karsi perusasioita', 'Perushoito, ruokailu, lepo, ulkoilu ja tukitoimet säilyvät. Projektit, dokumentointi ja palaverit siirtyvät.'],
+  ['Porrasta ja jaa roolit', 'Ruokailu kahdessa vuorossa, pukeminen porrastetusti, jokaisella aikuisella sovittu rooli siirtymissä.'],
+  ['Pidä aikuisten tauot vuorotellen', 'Väsynyt aikuinen ei ole turvallinen aikuinen. Sovi taukojärjestys heti aamulla.'],
+  ['Huoltajat esihenkilön päätöksellä', 'Ryhmätason tiedote. Pyyntö aikaisemmasta hausta on aina vapaaehtoinen – lapsella on oikeus varhaiskasvatukseen.'],
+  ['Kirjaa ja ilmoita', 'Kellonajat, lapsimäärät, henkilöstö ja vaikutukset. Jos mitoitus alittuu eikä tilannetta saada korjattua, tee kirjallinen ilmoitus esihenkilölle (varhaiskasvatuslaki 57 a §).']
+];
+const HS_KEEP = ['Valvonta ja lasten laskeminen', 'Perushoito: ruokailu, lepo, wc, pukeminen', 'Ulkoilu – vähintään lyhyenä', 'Lasten tukitoimet ja tuttu aikuinen tukea tarvitsevalle', 'Rauhallinen ja lämmin kohtaaminen'];
+const HS_DROP = ['Retket ja toiminta veden tai jään lähellä', 'Vaativat projektit ja askartelut', 'Dokumentointi, koosteet ja kuvaaminen', 'Palaverit, jos ne vievät aikuisen ryhmästä', 'Juhlien ja tapahtumien valmistelu'];
+const HS_LONG = [
+  ['Kirjaa järjestelmällisesti', 'Joka vajauspäivä: kellonaika, lapsimäärät, mitoitushenkilöstö, vaje ja vaikutus lapsiin. Kopioi viikkolokin pohja – sovellus ei tallenna mitään.'],
+  ['Tee kirjallinen ilmoitus (57 a §)', 'Ilmoitus epäkohdasta tai ilmeisen epäkohdan uhasta toimipaikan toiminnasta vastaavalle. Hänen on käynnistettävä toimet ilman aiheetonta viivytystä. Ilmoittajaan ei saa kohdistaa kielteisiä vastatoimia.'],
+  ['Seuraa etenemistä', 'Jos toimipaikka ei pysty poistamaan epäkohtaa itse, asia etenee varhaiskasvatuksen johtavalle viranhaltijalle ja tarvittaessa valvontaviranomaiselle (Lupa- ja valvontavirasto).'],
+  ['Ota työsuojelu mukaan', 'Pitkittynyt kuormitus kuuluu työsuojelulle: työsuojeluvaltuutettu ja työterveyshuolto. Työnantajan on selvitettävä terveyttä vaarantavat kuormitustekijät ja vähennettävä niitä.'],
+  ['Ehdota rakenteellisia ratkaisuja', 'Varahenkilö tai sijaispooli, ryhmärakenteen ja lapsimäärän tarkistus, avustajan tarpeen arviointi tuen perusteella, hoitoaikojen toteutumien seuranta, ei-pedagogisten tehtävien siirto, suunnitteluaikojen turvaaminen.'],
+  ['Sovi tiimin priorisointi kirjallisesti', 'Mitä tehdään aina, mitä kevyemmin ja mitä jätetään pois vajauksen ajaksi. Kirjattu priorisointi suojaa lapsia ja tiimiä.'],
+  ['Huolehdi palautumisesta', 'Tauot, työnohjaus ja vertaistuki. Pitkittynyt vaje on työnantajan ratkaistava asia, ei yksittäisen työntekijän.']
+];
+const HS_TR_YES = ['Pienryhmän leikki tai satuhetki', 'Pukemisessa ja riisumisessa avustaminen', 'Ulkoleikin ohjaus aikuisen näköpiirissä', 'Lepohetken rauhoittaminen yhdessä ohjaajan kanssa', 'Ruokailussa avustaminen'];
+const HS_TR_NO = ['Vastuu lapsiryhmästä yksin', 'Lääkehoito', 'Retken vastuuaikuisena toimiminen', 'Tuen tarpeisiin liittyvät päätökset', 'Vajeen paikkaaminen mitoitukseen laskettavan työntekijän sijasta'];
+const HS_TR_NOTE = [
+  'Harjoittelija ei kuulu mitoitukseen. Työsuhteessa olevan opiskelijan laskemisesta mitoitukseen päättää järjestäjä – tarkista esihenkilöltä.',
+  'Ohjaus vie ohjaajan aikaa erityisesti alussa. Huomioi se kuormitusarviossa.',
+  'Harjoittelijalla ei ole 57 a §:n ilmoitusvelvollisuutta, mutta havainnot kerrotaan ohjaajalle.'
+];
+const HS_SUPPORT = [
+  'Tehostettua tai erityistä tukea saava lapsi on otettava huomioon mitoituksessa, jollei hänelle ole avustajaa.',
+  'Tukitoimia ei jätetä pois vajauksen vuoksi: ennakointi, kuvat, struktuuri ja tuttu aikuinen siirtymissä.',
+  'Avustajaa ei siirretä paikkaamaan ryhmän henkilöstövajetta – eduskunnan sivistysvaliokunta on painottanut tätä.',
+  'Ennakoi muutos lapselle: kerro kuvin, kuka aikuinen on tänään paikalla.',
+  'Jos tukitoimet eivät toteudu, kirjaa se ryhmätasolla perustelutekstiin ja kerro varhaiskasvatuksen erityisopettajalle.'
+];
+let hsMode = 'akuutti', hsLast = null;
+
+function hsNum(id){ const v = parseInt($(id).value, 10); return Number.isFinite(v) && v > 0 ? v : 0; }
+function hsFmt(x, d){ return x.toLocaleString('fi-FI', {minimumFractionDigits:d == null ? 0 : d, maximumFractionDigits:d == null ? 2 : d}); }
+function hsHm(s){ return s ? s.replace(':', '.').replace(/^0(\d)/, '$1') : ''; }
+function hsCalc(){
+  const u3 = hsNum('#hsU3'), o3 = hsNum('#hsO3'), p3 = hsNum('#hsP3'), tuki = hsNum('#hsTuki');
+  const k = Number($('#hsKerroin').value) || 2, tr = Number($('#hsTukiIka').value) || 7;
+  const staff = hsNum('#hsStaff'), avust = hsNum('#hsAvust'), harj = hsNum('#hsHarj');
+  const base = u3 / 4 + o3 / 7 + p3 / 13;
+  const tukiExtra = tuki * (k - 1) / tr;
+  const need = base + tukiExtra;
+  const minStaff = need > 0 ? Math.ceil(need - 1e-9) : 0;
+  let factor = 0; const fl = [];
+  HS_FACTORS.forEach(f => {
+    const el = $('#hsf-' + f.k); if(!el) return;
+    const n = f.n ? Math.max(0, parseInt(el.value, 10) || 0) : (el.checked ? 1 : 0);
+    if(n > 0){ factor += f.w * n; fl.push({l:f.l, n, w:f.w * n, many:f.n}); }
+  });
+  const fneed = need + factor;
+  return {u3, o3, p3, tuki, k, tr, staff, avust, harj, base, tukiExtra, need, minStaff, factor, fl, fneed, fmin:fneed > 0 ? Math.ceil(fneed - 1e-9) : 0, kids:u3 + o3 + p3,
+          taso:$('#hsTaso').value, ryhma:$('#hsRyhma').value, aika:$('#hsAika').value};
+}
+function hsRender(){
+  const c = hsLast = hsCalc();
+  if(!c.kids){
+    $('#hsResult').innerHTML = '<p class="lead" style="margin:0">Syötä paikalla olevien lasten ja aikuisten määrät, niin näet mitoituksen.</p>';
+  } else {
+    const diff = c.staff - c.need;
+    const st = c.staff >= c.minStaff ? (diff < 0.5 ? 'tight' : 'ok') : 'bad';
+    const stTxt = st === 'bad' ? 'Puuttuu ' + (c.minStaff - c.staff) : st === 'tight' ? 'Täyttyy niukasti' : 'Täyttyy';
+    const out = [];
+    out.push(`<div class="hsnums"><div class="hsnum"><b>${hsFmt(c.need, 2)}</b><span>vähimmäistarve</span></div><div class="hsnum"><b>${c.staff}</b><span>paikalla mitoitukseen</span></div><div class="hsnum ${st}"><b>${st === 'bad' ? '−' + (c.minStaff - c.staff) : '✓'}</b><span>${esc(stTxt)}</span></div></div>`);
+    const al = [];
+    if(st === 'bad') al.push(['r', '⚠️', `Mitoitus alittuu: lasten määrä edellyttää vähintään ${c.minStaff} mitoitukseen laskettavaa aikuista, paikalla on ${c.staff}. Mitoituksesta ei saa poiketa henkilöstön poissaolojen vuoksi – ilmoita esihenkilölle heti.`]);
+    else if(st === 'tight') al.push(['y', '⏱️', 'Mitoitus täyttyy, mutta varaa on alle puoli aikuista: yksikin poissaolo, tauko tai uusi lapsi vie alle.']);
+    else al.push(['g', '✅', `Mitoitus täyttyy. Varaa ${hsFmt(diff, 1)} aikuista.`]);
+    if(c.tuki > c.kids) al.push(['y', 'ℹ️', 'Tukea saavia on enemmän kuin lapsia yhteensä – tarkista luvut.']);
+    if(c.tuki > 0) al.push(['b', '🤝', `Tuen huomioiminen lisää tarvetta ${hsFmt(c.tukiExtra, 2)} aikuista (${c.tuki} lasta, kerroin ${hsFmt(c.k, 1)}).`]);
+    if(c.taso === 'ryhma'){
+      al.push(['b', 'ℹ️', 'Laki tarkastelee mitoitusta päiväkotikohtaisesti. Ryhmän vaje vaikuttaa silti suoraan lasten arkeen – kirjaa se.']);
+      if(c.base > 3 + 1e-9) al.push(['y', '👥', 'Ryhmässä on enemmän lapsia kuin kolmen mitoitukseen laskettavan aikuisen määrä sallii yhdessä ryhmässä.']);
+    }
+    if(c.avust || c.harj) al.push(['b', '🧑‍🤝‍🧑', `Lisäksi paikalla ${[c.avust ? c.avust + ' avustaja' + (c.avust > 1 ? 'a' : '') : '', c.harj ? c.harj + ' harjoittelija' + (c.harj > 1 ? 'a' : '') : ''].filter(Boolean).join(' ja ')} – ei lueta mitoitukseen.`]);
+    out.push(al.map(a => `<div class="alert ${a[0]}"><span class="ai" aria-hidden="true">${a[1]}</span><span>${esc(a[2])}</span></div>`).join(''));
+    if(c.staff) out.push(`<p class="src">Paikalla olevat ${c.staff} aikuista riittävät enintään ${c.staff * 4} alle 3-vuotiaalle tai ${c.staff * 7} yli 5 h olevalle kolme vuotta täyttäneelle (tai näiden yhdistelmälle).</p>`);
+    $('#hsResult').innerHTML = out.join('');
+  }
+  // kuormitusarvio
+  if(!c.kids){ $('#hsLoad').innerHTML = ''; }
+  else {
+    const gap = c.fmin - c.staff;
+    const cls = gap > 0 ? (c.staff < c.minStaff ? 'r' : 'y') : 'g';
+    const txt = c.factor > 0
+      ? `Toiminnallinen tarve noin ${hsFmt(c.fneed, 1)} aikuista (lain minimi ${hsFmt(c.need, 1)} + kuormitustekijät ${hsFmt(c.factor, 2)}) → ${c.fmin} aikuista. ${gap > 0 ? 'Paikalla ' + c.staff + ': perusteltu tarve ' + gap + ' lisäaikuiselle.' : 'Paikalla oleva henkilöstö riittää myös tähän.'}`
+      : 'Valitse päivää kuormittavat tekijät, niin näet arvion lain minimin lisäksi.';
+    $('#hsLoad').innerHTML = `<div class="alert ${c.factor > 0 ? cls : 'b'}"><span class="ai" aria-hidden="true">📊</span><span>${esc(txt)}</span></div>`;
+  }
+  hsMemoRender();
+}
+function hsChecked(box){ return $$(box + ' input:checked').map(x => x.value); }
+function hsMemoRender(){
+  const c = hsLast || hsCalc();
+  const name = c.taso === 'ryhma' && c.ryhma ? 'Tanelinrannan päiväkoti, ryhmä ' + c.ryhma : c.ryhma ? 'Tanelinrannan päiväkoti (ryhmä ' + c.ryhma + ')' : 'Tanelinrannan päiväkoti';
+  const L = [];
+  const today = new Date();
+  if(hsMode === 'akuutti'){
+    const d = $('#hsPvm').value ? new Date($('#hsPvm').value + 'T12:00') : today;
+    const k1 = hsHm($('#hsKlo1').value), k2 = hsHm($('#hsKlo2').value);
+    L.push('Aihe: Henkilöstövaje – ' + name + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + (k1 ? ' klo ' + k1 + (k2 ? '–' + k2 : ' alkaen') : ''));
+  } else {
+    L.push('Aihe: Pitkittynyt henkilöstövaje – ' + name);
+  }
+  L.push('');
+  L.push('Tilanne');
+  if(c.kids){
+    const kk = [c.u3 ? 'alle 3-vuotiaita ' + c.u3 : '', c.o3 ? 'kolme vuotta täyttäneitä yli 5 h ' + c.o3 : '', c.p3 ? 'kolme vuotta täyttäneitä enintään 5 h ' + c.p3 : ''].filter(Boolean);
+    L.push('- Lapsia paikalla' + (c.aika ? ' klo ' + hsHm(c.aika) : '') + ' yhteensä ' + c.kids + ': ' + kk.join(', ') + '.');
+    if(c.tuki) L.push('- Tehostettua tai erityistä tukea saavia lapsia ilman avustajaa ' + c.tuki + ' (huomioitu ' + hsFmt(c.k, 1) + ' lapsen paikkana).');
+    L.push('- Lakisääteinen vähimmäistarve ' + hsFmt(c.need, 2) + ' eli vähintään ' + c.minStaff + ' mitoitukseen laskettavaa aikuista. Paikalla ' + c.staff + '.' + (c.staff < c.minStaff ? ' Vaje ' + (c.minStaff - c.staff) + '.' : ''));
+    if(c.factor > 0) L.push('- Kuormitustekijät (' + c.fl.map(f => f.l.toLowerCase() + (f.many ? ' ' + f.n : '')).join('; ') + ') nostavat toiminnallisen tarpeen noin ' + c.fmin + ' aikuiseen.');
+    if(c.avust || c.harj) L.push('- Lisäksi paikalla avustajia ' + c.avust + ' ja harjoittelijoita ' + c.harj + '; heitä ei lueta mitoitukseen.');
+  } else {
+    L.push('- [Täydennä lapsi- ja henkilöstömäärät laskuriin]');
+  }
+  if(hsMode === 'pitkittynyt'){
+    const pv = hsNum('#hsPaivat');
+    L.push('- Vajausta on ollut ' + (pv ? pv + ' päivänä' : '[ __ ] päivänä') + ' viimeisen neljän viikon aikana, ja tilanne on jatkunut ' + $('#hsKesto').value + '. Arvioitu syy: ' + $('#hsSyy').value + '.');
+  }
+  const imp = hsChecked('#hsImpacts'), done = hsChecked('#hsDone'), ask = hsChecked('#hsAsk');
+  if(imp.length){ L.push(''); L.push('Vaikutukset lasten varhaiskasvatukseen'); imp.forEach(x => L.push('- ' + x)); }
+  if(done.length){ L.push(''); L.push('Jo tehdyt toimet'); done.forEach(x => L.push('- ' + x)); }
+  if(ask.length){ L.push(''); L.push('Pyydän'); ask.forEach(x => L.push('- ' + x)); }
+  L.push('');
+  L.push('Perusteet');
+  L.push('- Varhaiskasvatuslaki 35 § ja varhaiskasvatusasetus 1 §: henkilöstön mitoitus; tuen tarpeessa oleva lapsi otetaan huomioon, jollei hänelle ole avustajaa; avustajaa ei lueta mitoitukseen.');
+  L.push('- Varhaiskasvatuslaki 36 § 3 mom.: mitoituksesta ei saa poiketa henkilöstön poissaolojen vuoksi.');
+  if(hsMode === 'pitkittynyt' || ask.some(a => a.includes('57 a'))) L.push('- Varhaiskasvatuslaki 57 a ja 57 b §: ilmoitus epäkohdasta tai ilmeisen epäkohdan uhasta; ilmoittajalla on oikeus tietää toimenpiteistä.');
+  if(hsMode === 'pitkittynyt' || ask.some(a => a.includes('työsuojelu'))) L.push('- Työturvallisuuslaki 8, 10 ja 25 §: työnantajan on seurattava kuormitusta, arvioitava vaarat ja vähennettävä terveyttä vaarantavaa kuormitusta.');
+  L.push('');
+  L.push('[Oma nimi, tehtävä ja päiväys]');
+  $('#hsMemo').value = L.join('\n');
+}
+function hsLogTemplate(){
+  const t = new Date(); const mon = new Date(t.getFullYear(), t.getMonth(), t.getDate() - ((t.getDay() + 6) % 7));
+  const rows = ['Henkilöstövajeen viikkoloki – Tanelinrannan päiväkoti' + ($('#hsRyhma').value ? ', ' + $('#hsRyhma').value : ''), 'Vain lukumääriä, ei nimiä.', '', 'Päivä | Klo | Lapset (alle 3 / yli 3 >5 h / ≤5 h) | Tuki ilman avustajaa | Mitoitusaikuiset paikalla | Vaje | Vaikutus lapsiin | Toimet'];
+  for(let i = 0; i < 5; i++){ const d = new Date(mon); d.setDate(mon.getDate() + i); rows.push(WDAY[d.getDay()].slice(0, 2) + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '. |  |  /  /  |  |  |  |  | '); }
+  return rows.join('\n');
+}
+function hsSetMode(m){
+  hsMode = m;
+  $$('.hsseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsk === m ? 'true' : 'false'));
+  $('#hsWhenA').hidden = m !== 'akuutti'; $('#hsWhenP').hidden = m !== 'pitkittynyt';
+  $$('#hsAsk input').forEach((x, i) => { x.checked = HS_ASK[i].m === m; });
+  hsMemoRender();
+}
+function hsInit(){
+  const sel = $('#hsRyhma');
+  GROUPS.forEach(g => { const o = document.createElement('option'); o.value = g.n; o.textContent = g.n + ' (' + g.ika + ')'; sel.appendChild(o); });
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  $('#hsAika').value = pad(now.getHours()) + ':' + pad(now.getMinutes());
+  $('#hsPvm').value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  $('#hsKlo1').value = pad(now.getHours()) + ':' + pad(Math.floor(now.getMinutes() / 15) * 15);
+  $('#hsFactors').innerHTML = HS_FACTORS.map(f => `<div class="fac"><label for="hsf-${f.k}">${f.n ? '' : `<input type="checkbox" id="hsf-${f.k}">`}<span>${esc(f.l)}<small>${esc(f.why)}</small></span></label>${f.n ? `<input type="number" id="hsf-${f.k}" min="0" max="20" value="0" inputmode="numeric" aria-label="${esc(f.l)}, määrä">` : ''}<span class="w">+${hsFmt(f.w)}${f.n ? ' / kpl' : ''}</span></div>`).join('');
+  const cb = (arr, id) => arr.map((t, i) => `<label><input type="checkbox" value="${esc(typeof t === 'string' ? t : t.t)}" id="${id}${i}"><span>${esc(typeof t === 'string' ? t : t.t)}</span></label>`).join('');
+  $('#hsImpacts').innerHTML = cb(HS_IMPACTS, 'hsi'); $('#hsDone').innerHTML = cb(HS_DONE, 'hsd'); $('#hsAsk').innerHTML = cb(HS_ASK, 'hsa');
+  const steps = arr => arr.map(s => `<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');
+  const lis = arr => arr.map(t => `<li>${esc(t)}</li>`).join('');
+  $('#hsAcute').innerHTML = steps(HS_ACUTE); $('#hsLong').innerHTML = steps(HS_LONG);
+  $('#hsKeep').innerHTML = lis(HS_KEEP); $('#hsDrop').innerHTML = lis(HS_DROP);
+  $('#hsTrYes').innerHTML = lis(HS_TR_YES); $('#hsTrNo').innerHTML = lis(HS_TR_NO); $('#hsTrNote').innerHTML = lis(HS_TR_NOTE);
+  $('#hsSupport').innerHTML = lis(HS_SUPPORT);
+  $('#v-henkilosto').addEventListener('input', e => { if(e.target.id !== 'hsMemo') hsRender(); });
+  $('#v-henkilosto').addEventListener('change', e => { if(e.target.id !== 'hsMemo') hsRender(); });
+  $$('.hsseg button').forEach(b => b.addEventListener('click', () => hsSetMode(b.dataset.hsk)));
+  $('#hsCopy').addEventListener('click', () => copyText($('#hsMemo').value));
+  $('#hsLogCopy').addEventListener('click', () => copyText(hsLogTemplate()));
+  hsSetMode('akuutti');
+  hsRender();
+}
+
 /* ---------- Lähteet ---------- */
 $('#srcList').innerHTML = SOURCES.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span class="what">${esc(s.w)}</span></li>`).join('');
 
@@ -1957,6 +2319,7 @@ renderBank();
 renderMap();
 buildPrompt();
 wxInit();
+hsInit();
 show(location.hash.slice(1) || 'tanaan');
 
 /* ---------- Kotivalikkoversio: vain kun sivu avataan verkko-osoitteesta ----------
